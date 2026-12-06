@@ -1,61 +1,24 @@
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import TeamSection from "@/components/TeamSection";
-import StatsCounter from "@/components/StatsCounter";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ShieldCheck, GraduationCap, Award, Heart, CheckCircle2, Mail, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { GraduationCap, Heart, Users, CheckCircle2, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import teamImg from "@/assets/team.webp";
 
-const vettingSteps = [
-  {
-    step: "01",
-    title: "Character & Values Screening",
-    desc: "We screen every applicant for genuine kindness, patience, and dedication. Only candidates with true empathy progress.",
-  },
-  {
-    step: "02",
-    title: "Enhanced DBS Background Checks",
-    desc: "Rigorous police background checks and barred list verification are completed before anyone steps into a home.",
-  },
-  {
-    step: "03",
-    title: "Verified Professional References",
-    desc: "Direct contact with past healthcare employers and supervisors ensures proven, trustworthy track records.",
-  },
-  {
-    step: "04",
-    title: "Comprehensive Home Care Induction",
-    desc: "In-depth training covering client dignity, dementia companionship, home safety, food hygiene, and safeguarding.",
-  },
-];
-
-const teamSpotlights = [
-  {
-    name: "Sarah Jenkins",
-    role: "Senior Care Specialist",
-    experience: "7+ Years Experience",
-    specialty: "Dementia & Memory Care",
-    bio: "Sarah is renowned for her calming presence and patient approach. She specializes in crafting personalized daily routines for individuals with memory loss.",
-  },
-  {
-    name: "Michael Davies",
-    role: "Companionship & Sitting Lead",
-    experience: "6+ Years Experience",
-    specialty: "Companionship & Wellbeing",
-    bio: "With a warm and attentive approach, Michael provides dependable companionship and sitting support that gives client families complete peace of mind.",
-  },
-  {
-    name: "Emma Thornton",
-    role: "Domestic & Nutrition Specialist",
-    experience: "5+ Years Experience",
-    specialty: "Home Support & Nutrition",
-    bio: "Emma brings boundless warmth and culinary enthusiasm. She takes pride in cooking delicious, healthy home meals and creating a clean, welcoming environment.",
-  },
+const trainingPriorities = [
+  "Safeguarding adults.",
+  "Dementia awareness.",
+  "Mental health awareness.",
+  "Equality and diversity.",
+  "Health and safety.",
+  "Infection prevention and control.",
+  "Moving and handling, where relevant.",
+  "Person-centred care.",
+  "Communication skills.",
 ];
 
 const TeamPage = () => {
@@ -65,146 +28,124 @@ const TeamPage = () => {
       <Header />
 
       <PageHero
-        badge="Our Care Team"
-        title="Meet the Angels"
-        highlight="Behind Your Care"
-        description="We recruit for character and train for skill. Meet the compassionate, DBS-checked professionals dedicated to dignified home care across Stratford-upon-Avon and Warwickshire."
+        badge="Our Team"
+        title="Compassionate People,"
+        highlight="Meaningful Support"
+        description="At Avon Angels Home Care, we aim to develop a team of compassionate, respectful and suitably trained staff who understand the importance of person-centred support."
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Our Team" },
         ]}
-        primaryCtaText="Book Free Assessment"
+        primaryCtaText="Contact Us"
         primaryCtaLink="/contact"
-        secondaryCtaText="WhatsApp Us"
-        secondaryCtaLink="https://wa.me/447500111987"
+        secondaryCtaText="Our Approach"
+        secondaryCtaLink="/our-approach"
       />
 
-      {/* Main Team 3D Showcase */}
-      <TeamSection />
-
-      {/* Carer Vetting & Standards */}
-      <section className="py-16 sm:py-24 bg-card border-t border-border/60">
+      {/* Section 1: Our People */}
+      <section className="py-16 sm:py-24 bg-background border-b border-border/60">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-body font-semibold mb-3">
-              <ShieldCheck className="w-3.5 h-3.5" /> 4-Stage Vetting Process
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-foreground mb-4">
-              How We Select & <span className="text-gradient">Train Our Carers</span>
-            </h2>
-            <p className="text-sm sm:text-base font-body text-muted-foreground">
-              Only 1 in 8 applicants becomes an Avon Angel. Our vetting and background checks guarantee absolute safety and trust.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {vettingSteps.map((v) => (
-              <div
-                key={v.step}
-                className="p-6 rounded-2xl bg-background border border-border/70 hover:border-primary/40 transition-all duration-300"
-              >
-                <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary font-display font-bold text-sm flex items-center justify-center mb-4">
-                  {v.step}
-                </div>
-                <h3 className="text-base font-display font-bold text-foreground mb-2">
-                  {v.title}
-                </h3>
-                <p className="text-xs sm:text-sm font-body text-muted-foreground leading-relaxed">
-                  {v.desc}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-body font-semibold mb-4">
+                <Users className="w-4 h-4" /> Section 1: Our People
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-foreground mb-5 leading-tight">
+                Compassionate People, <span className="text-gradient">Meaningful Support</span>
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base lg:text-lg font-body text-muted-foreground leading-relaxed">
+                <p>
+                  We recognise that the quality of support depends on the people responsible for providing it.
+                </p>
+                <p>
+                  At Avon Angels Home Care, we aim to develop a team of compassionate, respectful and suitably trained staff who understand the importance of person-centred support.
                 </p>
               </div>
-            ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="rounded-3xl overflow-hidden bg-card border border-border/60 shadow-lg"
+            >
+              <img
+                src={teamImg}
+                alt="Avon Angels Home Care Team"
+                className="w-full h-[320px] sm:h-[400px] object-contain bg-muted/20"
+                loading="lazy"
+              />
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Carer Spotlights */}
-      <section className="py-16 sm:py-24 bg-background border-t border-border/60">
+      {/* Section 2: Staff Training and Development */}
+      <section className="py-16 sm:py-24 bg-card border-b border-border/60">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-body font-semibold mb-3">
-              Carer Profiles
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-foreground mb-4">
-              Spotlight on Our <span className="text-gradient">Care Specialists</span>
-            </h2>
-            <p className="text-sm sm:text-base font-body text-muted-foreground">
-              A sample of the experienced, compassionate care team members who visit families across Avon.
-            </p>
-          </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-body font-semibold mb-3">
+                <GraduationCap className="w-4 h-4" /> Section 2: Staff Training and Development
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-foreground mb-4">
+                Staff Training and <span className="text-gradient">Development</span>
+              </h2>
+              <p className="text-sm sm:text-base font-body text-muted-foreground max-w-2xl mx-auto">
+                We are committed to developing appropriate training and staff support arrangements to ensure that staff have the knowledge and skills relevant to their roles.
+              </p>
+            </div>
 
-          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-            {teamSpotlights.map((member) => (
-              <div
-                key={member.name}
-                className="p-6 sm:p-7 rounded-3xl bg-card border border-border/80 hover:border-primary/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/15 text-primary font-display font-bold text-base flex items-center justify-center">
-                      {member.name.split(" ").map(n => n[0]).join("")}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-display font-bold text-foreground">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-body text-primary font-semibold">
-                        {member.role}
-                      </p>
-                    </div>
+            <div className="p-7 sm:p-10 rounded-3xl bg-background border border-border/70 shadow-sm">
+              <h3 className="text-base sm:text-lg font-display font-bold text-foreground mb-6">
+                Our proposed training priorities include:
+              </h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {trainingPriorities.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/60"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <span className="text-sm font-body font-medium text-foreground/85">{item}</span>
                   </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="text-[11px] font-body px-2.5 py-1 rounded-full bg-muted font-medium text-foreground/80">
-                      {member.experience}
-                    </span>
-                    <span className="text-[11px] font-body px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium">
-                      {member.specialty}
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-body text-muted-foreground leading-relaxed">
-                    "{member.bio}"
-                  </p>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Join the Team / Careers */}
-      <section className="py-14 bg-card border-t border-border/60">
-        <div className="container">
-          <div className="p-8 sm:p-10 rounded-3xl bg-primary/5 border border-primary/20 text-center max-w-2xl mx-auto">
-            <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-3">
-              Want to Join Our Care Team?
-            </h3>
-            <p className="text-xs sm:text-sm font-body text-muted-foreground mb-6 leading-relaxed">
-              We are always looking for warm, dependable, and compassionate carers in Stratford-upon-Avon, Warwick, Leamington Spa, and surrounding Warwickshire areas. We offer competitive pay, comprehensive training, and supportive management.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <a
-                href="mailto:careers@avonangels.co.uk?subject=Application%20for%20Carer%20Position"
-                className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold font-body hover:bg-primary/90 transition-colors"
-              >
-                <Mail className="w-4 h-4" /> Apply via Email
-              </a>
-              <a
-                href="tel:+447500111987"
-                className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-card border border-border text-foreground text-xs sm:text-sm font-semibold font-body hover:bg-muted transition-colors"
-              >
-                <Phone className="w-4 h-4" /> Call Careers Team
-              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Counter */}
-      <StatsCounter />
+      {/* Section 3: Our Commitment to Staff */}
+      <section className="py-16 sm:py-24 bg-background">
+        <div className="container">
+          <div className="max-w-3xl mx-auto p-8 sm:p-12 rounded-3xl section-green-light border border-primary/15 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
+              <Heart className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-body font-semibold text-primary uppercase tracking-wider">
+              Section 3: Our Commitment to Staff
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mt-2 mb-4">
+              Our Commitment to Staff
+            </h2>
+            <p className="text-sm sm:text-base font-body text-muted-foreground leading-relaxed mb-3">
+              We recognise the importance of supervision, professional development and ongoing learning.
+            </p>
+            <p className="text-sm sm:text-base font-body text-foreground/90 font-medium leading-relaxed">
+              We aim to create an environment where staff feel supported, valued and confident in their responsibilities.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      {/* CTA */}
       <CTASection />
-
       <Footer />
       <Chatbot />
       <WhatsAppWidget />

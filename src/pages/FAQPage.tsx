@@ -17,24 +17,24 @@ const FAQPage = () => {
       <Header />
 
       <PageHero
-        badge="Care Knowledgebase & Guidance"
+        badge="Frequently Asked Questions"
         title="Frequently Asked"
-        highlight="Questions & Answers"
-        description="Find clear, straightforward answers about starting home care, our carer vetting, safety standards, scheduling flexibility, and funding options."
+        highlight="Questions"
+        description="Find clear answers about Avon Angels Home Care, our proposed support services, the adults we intend to support, and our current CQC registration application."
         breadcrumbs={[
           { label: "Home", path: "/" },
-          { label: "FAQ" },
+          { label: "FAQs" },
         ]}
-        primaryCtaText="Book Free Assessment"
+        primaryCtaText="Contact Us"
         primaryCtaLink="/contact"
-        secondaryCtaText="WhatsApp Us"
-        secondaryCtaLink="https://wa.me/447500111987"
+        secondaryCtaText="Our Services"
+        secondaryCtaLink="/services"
       />
 
       {/* Main FAQ Accordion Component */}
       <FAQSection />
 
-      {/* Still Have Questions Box */}
+      {/* Have a Question Box */}
       <section className="py-16 bg-card border-t border-border/60">
         <div className="container">
           <div className="max-w-3xl mx-auto p-8 sm:p-10 rounded-3xl bg-background border border-border/80 shadow-md text-center">
@@ -42,10 +42,10 @@ const FAQPage = () => {
               <HelpCircle className="w-7 h-7" />
             </div>
             <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-3">
-              Still Have Questions or Specific Requirements?
+              Would You Like to Make an Enquiry?
             </h3>
             <p className="text-xs sm:text-sm font-body text-muted-foreground max-w-xl mx-auto mb-7 leading-relaxed">
-              Every family situation is unique. Our local Avon care advisors are always available to discuss your specific care questions with patience, empathy, and complete discretion.
+              You can contact our team to discuss our proposed services, ask any questions, or make an enquiry on behalf of yourself or a loved one.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -61,7 +61,7 @@ const FAQPage = () => {
               </Button>
               <Button asChild variant="ghost" size="lg" className="w-full sm:w-auto rounded-xl font-medium">
                 <Link to="/contact">
-                  Fill Online Form <ArrowRight className="w-4 h-4 ml-1" />
+                  Contact Form <ArrowRight className="w-4 h-4 ml-1" />
                 </Link>
               </Button>
             </div>
@@ -69,9 +69,7 @@ const FAQPage = () => {
         </div>
       </section>
 
-      {/* CTA */}
       <CTASection />
-
       <Footer />
       <Chatbot />
       <WhatsAppWidget />

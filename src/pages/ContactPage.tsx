@@ -1,48 +1,47 @@
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
 import ContactSection from "@/components/ContactSection";
-import GallerySection from "@/components/GallerySection";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
-import { Phone, MessageCircle, Mail, MapPin, Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 
 const contactCards = [
   {
     icon: Phone,
-    title: "Direct Phone Line",
+    title: "Telephone",
     detail: "+44 7500 111987",
-    subtext: "Call us anytime for urgent enquiries or care advice.",
+    subtext: "Call us to discuss our proposed domiciliary care services.",
     href: "tel:+447500111987",
     action: "Call Now",
     color: "bg-primary/10 text-primary",
   },
   {
     icon: MessageCircle,
-    title: "Instant WhatsApp",
+    title: "WhatsApp",
     detail: "+44 7500 111987",
-    subtext: "Fast responses from our local care coordinators.",
+    subtext: "Message our team directly with your questions or enquiry.",
     href: "https://wa.me/447500111987",
     action: "Chat on WhatsApp",
     color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     icon: Mail,
-    title: "Email Support",
+    title: "Email",
     detail: "hello@avonangels.co.uk",
-    subtext: "Send detailed requirements or care documentation.",
+    subtext: "Send enquiries regarding proposed services or support needs.",
     href: "mailto:hello@avonangels.co.uk",
     action: "Send Email",
     color: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
-    icon: Clock,
-    title: "Office & On-Call Hours",
-    detail: "Care Available 24/7",
-    subtext: "Office: Mon–Fri 8am–6pm | 24/7 Emergency On-Call.",
+    icon: MapPin,
+    title: "Address",
+    detail: "Stratford-upon-Avon",
+    subtext: "Warwickshire, United Kingdom",
     href: undefined,
-    action: "Open 24/7",
+    action: undefined,
     color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
 ];
@@ -54,10 +53,10 @@ const ContactPage = () => {
       <Header />
 
       <PageHero
-        badge="We’re Here for You 24/7"
-        title="Get in Touch with"
-        highlight="Avon Angels Home Care"
-        description="Whether you need immediate care advice or want to book a free, no-obligation home assessment, our friendly team is ready to support you."
+        badge="Contact Us"
+        title="We Are Here to"
+        highlight="Hear From You"
+        description="Whether you are looking for information about our proposed services or would like to make an enquiry on behalf of a loved one, we would be pleased to hear from you."
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Contact Us" },
@@ -92,7 +91,7 @@ const ContactPage = () => {
                   </p>
                 </div>
 
-                {c.href && (
+                {c.href && c.action && (
                   <a
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
@@ -108,11 +107,8 @@ const ContactPage = () => {
         </div>
       </section>
 
-      {/* Main Assessment Form Section */}
+      {/* Main Enquiry Form Section */}
       <ContactSection />
-
-      {/* Coverage Area Map/List */}
-      <GallerySection />
 
       <Footer />
       <Chatbot />

@@ -9,7 +9,7 @@ interface WhatsAppWidgetProps {
 
 export const WhatsAppWidget = ({
   phoneNumber = "447500111987",
-  defaultMessage = "Hello Avon Angels, I would like to enquire about your home care services.",
+  defaultMessage = "Hello Avon Angels Home Care, I would like to enquire about your proposed domiciliary care services.",
 }: WhatsAppWidgetProps) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -59,7 +59,7 @@ export const WhatsAppWidget = ({
               Online • Quick Response
             </div>
             <p className="text-xs font-body text-foreground/80 leading-snug pr-3">
-              Need care advice? Chat with our team on WhatsApp!
+              Have an enquiry about our proposed services? Chat with us on WhatsApp!
             </p>
             <a
               href={whatsappUrl}

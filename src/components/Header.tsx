@@ -8,26 +8,23 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const navItems = [
   { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
+  { label: "About Us", path: "/about" },
   {
-    label: "Services",
+    label: "Our Services",
     path: "/services",
     sub: [
-      { name: "Companionship", path: "/services#companionship" },
-      { name: "Meal Preparation", path: "/services#meal-preparation" },
-      { name: "Domestic Support", path: "/services#domestic-support" },
-      { name: "Errands & Shopping", path: "/services#errands-shopping" },
-      { name: "Appointments & Outings", path: "/services#appointments-outings" },
-      { name: "Respite Sitting", path: "/services#respite-sitting" },
-      { name: "Overnight Presence", path: "/services#overnight-presence" },
-      { name: "Dementia Companionship", path: "/services#dementia-companionship" },
+      { name: "Dementia Care", path: "/services#dementia-care" },
+      { name: "Mental Health Support", path: "/services#mental-health-support" },
+      { name: "Personal Care", path: "/services#personal-care" },
+      { name: "Companionship Support", path: "/services#companionship-support" },
+      { name: "Daily Living Support", path: "/services#daily-living-support" },
     ],
   },
-  { label: "How It Works", path: "/how-it-works" },
-  { label: "Team", path: "/team" },
-  { label: "Testimonials", path: "/testimonials" },
-  { label: "FAQ", path: "/faq" },
-  { label: "Contact", path: "/contact" },
+  { label: "Who We Support", path: "/who-we-support" },
+  { label: "Our Approach", path: "/our-approach" },
+  { label: "Our Team", path: "/team" },
+  { label: "FAQs", path: "/faq" },
+  { label: "Contact Us", path: "/contact" },
 ];
 
 const Header = () => {
@@ -184,7 +181,7 @@ const Header = () => {
                   onClick={() => handleNavClick("/contact")}
                   className="bg-accent text-accent-foreground hover:bg-accent/90 font-body text-xs px-4 py-2 rounded-full shadow-sm font-semibold flex items-center gap-1.5"
                 >
-                  Get Free Assessment <ArrowRight className="w-3 h-3" />
+                  Get in Touch <ArrowRight className="w-3 h-3" />
                 </Button>
               </div>
 
@@ -248,7 +245,7 @@ const Header = () => {
                     <img src={avonLogo} alt="Avon Angels Home Care" className="h-9 w-auto" />
                     <div>
                       <span className="text-[10px] font-body text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 mt-1">
-                        <ShieldCheck className="w-3 h-3" /> DBS Checked & Insured
+                        <ShieldCheck className="w-3 h-3" /> CQC Application in Progress
                       </span>
                     </div>
                   </div>
@@ -323,10 +320,10 @@ const Header = () => {
                   onClick={() => handleNavClick("/contact")}
                   className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-body text-xs h-10 rounded-xl shadow-md font-semibold"
                 >
-                  Get Free Assessment <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  Contact Us <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
                 <p className="text-[10px] text-center text-muted-foreground font-body">
-                  Serving Stratford-upon-Avon, Warwick & Warwickshire areas
+                  Stratford-upon-Avon & Warwickshire • Applying for CQC Registration
                 </p>
               </div>
             </motion.div>

@@ -26,7 +26,7 @@ export const PageHero = ({
   highlight,
   description,
   breadcrumbs = [{ label: "Home", path: "/" }],
-  primaryCtaText = "Get Free Assessment",
+  primaryCtaText = "Contact Us",
   primaryCtaLink = "/contact",
   secondaryCtaText = "WhatsApp Us",
   secondaryCtaLink = "https://wa.me/447500111987",

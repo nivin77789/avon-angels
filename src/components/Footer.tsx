@@ -1,32 +1,28 @@
 import { motion } from "framer-motion";
-import { ArrowUp, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUp, Phone, Mail, MapPin, MessageCircle, ShieldAlert } from "lucide-react";
 import avonLogo from "@/assets/avon_angels.webp";
 import { Link } from "react-router-dom";
 
-const serviceLinks = [
-  { label: "Companionship", path: "/services#companionship" },
-  { label: "Meal Preparation", path: "/services#meal-preparation" },
-  { label: "Domestic Support", path: "/services#domestic-support" },
-  { label: "Errands & Shopping", path: "/services#errands-shopping" },
-  { label: "Respite Sitting", path: "/services#respite-sitting" },
-  { label: "Dementia Companionship", path: "/services#dementia-companionship" },
-];
-
-const companyLinks = [
+const quickLinksCol1 = [
+  { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
-  { label: "Our Team", path: "/team" },
-  { label: "How It Works", path: "/how-it-works" },
-  { label: "Testimonials", path: "/testimonials" },
-  { label: "FAQ", path: "/faq" },
-  { label: "Careers", path: "/team" },
+  { label: "Our Services", path: "/services" },
+  { label: "Who We Support", path: "/who-we-support" },
 ];
 
-const resourceLinks = [
-  { label: "Free Assessment", path: "/contact" },
-  { label: "Care FAQs", path: "/faq" },
-  { label: "Care Standards", path: "/about" },
-  { label: "Coverage Areas", path: "/contact" },
-  { label: "Get in Touch", path: "/contact" },
+const quickLinksCol2 = [
+  { label: "Our Approach", path: "/our-approach" },
+  { label: "Our Team", path: "/team" },
+  { label: "FAQs", path: "/faq" },
+  { label: "Contact Us", path: "/contact" },
+];
+
+const proposedServiceLinks = [
+  { label: "Dementia Care", path: "/services#dementia-care" },
+  { label: "Mental Health Support", path: "/services#mental-health-support" },
+  { label: "Personal Care", path: "/services#personal-care" },
+  { label: "Companionship Support", path: "/services#companionship-support" },
+  { label: "Daily Living Support", path: "/services#daily-living-support" },
 ];
 
 const Footer = () => {
@@ -50,7 +46,7 @@ const Footer = () => {
       />
 
       <div className="container relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-10">
           {/* Company bio */}
           <motion.div
             className="lg:col-span-2"
@@ -64,13 +60,19 @@ const Footer = () => {
                 <img src={avonLogo} alt="Avon Angels Home Care" className="h-12 w-auto" />
               </Link>
             </div>
-            <p className="text-sm font-body text-primary-foreground/50 leading-relaxed mb-5 max-w-sm">
-              Professional, compassionate home care services across Stratford-upon-Avon and Warwickshire. Dedicated to dignified, person-centred care in the comfort of your own home.
+            <h4 className="font-display font-semibold text-primary-foreground text-base mb-2">
+              Avon Angels Home Care
+            </h4>
+            <p className="text-sm font-body text-primary-foreground/75 leading-relaxed mb-2 max-w-sm">
+              Compassionate and person-centred domiciliary care for adults.
+            </p>
+            <p className="text-sm font-body text-primary-foreground/55 leading-relaxed mb-5 max-w-sm">
+              Our proposed areas of support include dementia care, mental health support, personal care, companionship and daily living support.
             </p>
             <div className="space-y-2">
               <a
                 href="tel:+447500111987"
-                className="flex items-center gap-2 text-sm font-body text-primary-foreground/60 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-sm font-body text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <Phone className="w-4 h-4 text-accent" /> +44 7500 111987
               </a>
@@ -78,36 +80,36 @@ const Footer = () => {
                 href="https://wa.me/447500111987"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-body text-primary-foreground/60 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-sm font-body text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp: +44 7500 111987
               </a>
               <a
                 href="mailto:hello@avonangels.co.uk"
-                className="flex items-center gap-2 text-sm font-body text-primary-foreground/60 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-sm font-body text-primary-foreground/65 hover:text-accent transition-colors"
               >
-                <Mail className="w-4 h-4" /> hello@avonangels.co.uk
+                <Mail className="w-4 h-4 text-accent" /> hello@avonangels.co.uk
               </a>
-              <div className="flex items-center gap-2 text-sm font-body text-primary-foreground/60">
-                <MapPin className="w-4 h-4" /> Serving Stratford-upon-Avon & Warwickshire, UK
+              <div className="flex items-center gap-2 text-sm font-body text-primary-foreground/65">
+                <MapPin className="w-4 h-4 text-accent" /> Stratford-upon-Avon, Warwickshire, UK
               </div>
             </div>
           </motion.div>
 
-          {/* Services Links */}
+          {/* Quick Links Column 1 */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.6 }}
           >
-            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Services</h4>
+            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Quick Links</h4>
             <div className="space-y-2.5">
-              {serviceLinks.map((s) => (
+              {quickLinksCol1.map((s) => (
                 <Link
                   key={s.label}
                   to={s.path}
-                  className="block text-sm font-body text-primary-foreground/55 hover:text-accent hover:translate-x-1 transition-all"
+                  className="block text-sm font-body text-primary-foreground/60 hover:text-accent hover:translate-x-1 transition-all"
                 >
                   {s.label}
                 </Link>
@@ -115,20 +117,20 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Company Links */}
+          {/* Quick Links Column 2 */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Company</h4>
+            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Information</h4>
             <div className="space-y-2.5">
-              {companyLinks.map((s) => (
+              {quickLinksCol2.map((s) => (
                 <Link
                   key={s.label}
                   to={s.path}
-                  className="block text-sm font-body text-primary-foreground/55 hover:text-accent hover:translate-x-1 transition-all"
+                  className="block text-sm font-body text-primary-foreground/60 hover:text-accent hover:translate-x-1 transition-all"
                 >
                   {s.label}
                 </Link>
@@ -136,20 +138,20 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Resource Links */}
+          {/* Proposed Services Links */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Resources</h4>
+            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Proposed Services</h4>
             <div className="space-y-2.5">
-              {resourceLinks.map((s) => (
+              {proposedServiceLinks.map((s) => (
                 <Link
                   key={s.label}
                   to={s.path}
-                  className="block text-sm font-body text-primary-foreground/55 hover:text-accent hover:translate-x-1 transition-all"
+                  className="block text-sm font-body text-primary-foreground/60 hover:text-accent hover:translate-x-1 transition-all"
                 >
                   {s.label}
                 </Link>
@@ -158,9 +160,18 @@ const Footer = () => {
           </motion.div>
         </div>
 
+        {/* CQC Registration Statement */}
+        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/15 flex items-start gap-3">
+          <ShieldAlert className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm font-body text-primary-foreground/80 leading-relaxed">
+            <strong className="text-primary-foreground font-semibold">Registration Statement: </strong>
+            Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). The organisation is not currently CQC registered. Regulated activities will only commence once the necessary registration has been granted.
+          </p>
+        </div>
+
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-body text-primary-foreground/40">
-            © {new Date().getFullYear()} Avon Angels Home Care. All rights reserved. Registered in England & Wales.
+          <p className="text-xs font-body text-primary-foreground/45">
+            © {new Date().getFullYear()} Avon Angels Home Care. All rights reserved.
           </p>
           <motion.button
             whileHover={{ scale: 1.15, y: -4, rotate: 5 }}

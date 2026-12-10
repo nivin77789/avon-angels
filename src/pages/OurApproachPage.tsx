@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
 import { Heart, Compass, Shield, ShieldCheck, Scale, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -53,6 +54,15 @@ const approachPillars = [
 const OurApproachPage = () => {
   return (
     <>
+      <SEOHead
+        title="Our Person-Centred Approach & Safeguarding | Avon Angels Home Care"
+        description="Discover how Avon Angels Home Care places adults at the centre of care through promoting independence, dignity, safeguarding, equality and collaboration with families."
+        path="/our-approach"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Our Approach", path: "/our-approach" },
+        ]}
+      />
       <ScrollProgress />
       <Header />
 

@@ -13,9 +13,8 @@ const navItems = [
     label: "Our Services",
     path: "/services",
     sub: [
-      { name: "Dementia Care", path: "/services#dementia-care" },
+      { name: "Dementia Support", path: "/services#dementia-care" },
       { name: "Mental Health Support", path: "/services#mental-health-support" },
-      { name: "Personal Care", path: "/services#personal-care" },
       { name: "Companionship Support", path: "/services#companionship-support" },
       { name: "Daily Living Support", path: "/services#daily-living-support" },
     ],
@@ -93,7 +92,7 @@ const Header = () => {
               to="/"
               className="flex items-center gap-2.5 group"
             >
-              <img src={avonLogo} alt="Avon Angels Home Care" className="h-10 w-auto" />
+              <img src={avonLogo} alt="Avon Angels Home Care Logo" width={48} height={40} className="h-10 w-auto" />
             </Link>
 
             {/* Desktop Nav */}
@@ -242,10 +241,10 @@ const Header = () => {
               <div>
                 <div className="flex items-center justify-between p-5 border-b border-border/80 bg-muted/30">
                   <div className="flex items-center gap-2.5">
-                    <img src={avonLogo} alt="Avon Angels Home Care" className="h-9 w-auto" />
+                    <img src={avonLogo} alt="Avon Angels Home Care Logo" width={43} height={36} className="h-9 w-auto" />
                     <div>
                       <span className="text-[10px] font-body text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 mt-1">
-                        <ShieldCheck className="w-3 h-3" /> CQC Application in Progress
+                        <ShieldCheck className="w-3 h-3" /> Compassionate Home Support
                       </span>
                     </div>
                   </div>
@@ -323,7 +322,7 @@ const Header = () => {
                   Contact Us <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
                 <p className="text-[10px] text-center text-muted-foreground font-body">
-                  Stratford-upon-Avon & Warwickshire • Applying for CQC Registration
+                  Serving Stratford-upon-Avon & Warwickshire
                 </p>
               </div>
             </motion.div>

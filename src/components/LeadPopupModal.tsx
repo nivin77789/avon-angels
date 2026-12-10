@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Heart, ShieldAlert, Sparkles, CheckCircle2, MessageSquare } from "lucide-react";
+import { X, Sparkles, CheckCircle2, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,9 +10,8 @@ const STORAGE_KEY = "avon_angels_lead_modal_seen";
 const WHATSAPP_NUMBER = "447500111987";
 
 const enquiryOptions = [
-  "Dementia Care",
+  "Dementia Support",
   "Mental Health Support",
-  "Personal Care",
   "Companionship Support",
   "Daily Living Support",
   "General Enquiry",
@@ -28,7 +27,7 @@ export const LeadPopupModal = () => {
     name: "",
     phone: "",
     email: "",
-    enquiryType: "Dementia Care",
+    enquiryType: "Dementia Support",
     message: "",
   });
 
@@ -86,7 +85,7 @@ export const LeadPopupModal = () => {
         phone: formData.phone.trim(),
         email: formData.email.trim() || "Not provided",
         careType: formData.enquiryType,
-        message: formData.message.trim() || "Proposed service enquiry",
+        message: formData.message.trim() || "Home support enquiry",
         source: "lead_popup_modal",
         timestamp: Date.now(),
         read: false,
@@ -183,13 +182,13 @@ export const LeadPopupModal = () => {
                 <div className="mb-5 pr-6">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-2">
                     <Sparkles className="w-3.5 h-3.5" />
-                    Enquire About Proposed Services
+                    Make a Home Support Enquiry
                   </div>
                   <h3 className="text-lg sm:text-2xl font-display font-bold text-foreground tracking-tight leading-snug">
                     We Are Here to Hear From You
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-muted-foreground mt-1">
-                    Make an enquiry about our proposed services for dementia care, mental health support, personal care, companionship or daily living support.
+                    Enquire about dementia support, mental health support, companionship or daily living assistance across Stratford-upon-Avon and Warwickshire.
                   </p>
                 </div>
 
@@ -266,13 +265,6 @@ export const LeadPopupModal = () => {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="text-base sm:text-sm rounded-xl resize-none"
                     />
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-muted/50 border border-border/60 flex items-start gap-2 text-[11px] font-body text-muted-foreground">
-                    <ShieldAlert className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Currently applying for CQC registration (not yet CQC registered). Regulated personal care activities will only commence once registration is granted.
-                    </span>
                   </div>
 
                   <Button

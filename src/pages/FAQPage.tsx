@@ -1,18 +1,43 @@
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
-import FAQSection from "@/components/FAQSection";
+import FAQSection, { faqItems } from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
+import { SITE_URL } from "@/data/siteConfig";
 import { MessageCircle, Phone, HelpCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const FAQPage = () => {
+  const faqSchema = {
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/faq#faq`,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
+      <SEOHead
+        title="Frequently Asked Questions (FAQs) | Avon Angels Home Care"
+        description="Read clear answers to common questions about Avon Angels Home Care, our dementia companionship and mental health support, service areas and enquiry process."
+        path="/faq"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "FAQs", path: "/faq" },
+        ]}
+        schema={faqSchema}
+      />
       <ScrollProgress />
       <Header />
 
@@ -20,7 +45,7 @@ const FAQPage = () => {
         badge="Frequently Asked Questions"
         title="Frequently Asked"
         highlight="Questions"
-        description="Find clear answers about Avon Angels Home Care, our proposed support services, the adults we intend to support, and our current CQC registration application."
+        description="Find clear answers about Avon Angels Home Care, our home support services, the adults we support, and how to contact our team."
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "FAQs" },
@@ -45,7 +70,15 @@ const FAQPage = () => {
               Would You Like to Make an Enquiry?
             </h3>
             <p className="text-xs sm:text-sm font-body text-muted-foreground max-w-xl mx-auto mb-7 leading-relaxed">
-              You can contact our team to discuss our proposed services, ask any questions, or make an enquiry on behalf of yourself or a loved one.
+              You can contact our team to discuss our proposed services, explore our{" "}
+              <Link to="/areas" className="text-primary font-semibold hover:underline">
+                areas covered
+              </Link>
+              , or read our{" "}
+              <Link to="/blog" className="text-primary font-semibold hover:underline">
+                care advice guides
+              </Link>
+              .
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

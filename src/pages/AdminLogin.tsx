@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Shield, LogIn } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import SEOHead from "@/components/SEOHead";
 
 const AdminLogin = () => {
   const [username, setUsername] = useState("");
@@ -28,6 +29,12 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <SEOHead
+        title="Admin Login | Avon Angels Home Care"
+        description="Restricted administrative login."
+        path="/admin"
+        robots="noindex, nofollow"
+      />
       <div className="w-full max-w-md">
         <div className="bg-card rounded-2xl border border-border/50 p-8 shadow-xl">
           <div className="text-center mb-8">

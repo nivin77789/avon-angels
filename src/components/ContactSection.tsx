@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { MapPin, Phone, Mail, Send, ShieldAlert, MessageSquare } from "lucide-react";
+import { MapPin, Phone, Mail, Send, MessageSquare } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { db, ref as dbRef, push } from "@/lib/firebase";
 
@@ -15,9 +15,8 @@ const contactInfo: { icon: any; label: string; value: string; href?: string }[] 
 ];
 
 const enquiryTypes = [
-  "Dementia Care",
+  "Dementia Support",
   "Mental Health Support",
-  "Personal Care",
   "Companionship Support",
   "Daily Living Support",
   "General Enquiry",
@@ -72,7 +71,7 @@ const ContactSection = () => {
             We Are Here to <span className="text-gradient">Hear From You</span>
           </h2>
           <p className="font-body text-muted-foreground text-base sm:text-lg leading-relaxed mb-3">
-            Whether you are looking for information about our proposed services or would like to make an enquiry on behalf of a loved one, we would be pleased to hear from you.
+            Whether you are looking for information about our support services or would like to make an enquiry on behalf of a loved one, we would be pleased to hear from you.
           </p>
           <p className="font-body text-muted-foreground text-sm sm:text-base leading-relaxed">
             At Avon Angels Home Care, we understand that choosing the right support is an important decision. We aim to make the process as straightforward and welcoming as possible.
@@ -113,13 +112,6 @@ const ContactSection = () => {
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div className="bg-card rounded-2xl p-6 border border-amber-500/30 flex items-start gap-3">
-              <ShieldAlert className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-              <p className="text-xs sm:text-sm font-body text-muted-foreground leading-relaxed">
-                Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). The organisation is not currently CQC registered. Regulated activities will only commence once the necessary registration has been granted.
-              </p>
             </div>
           </motion.div>
 

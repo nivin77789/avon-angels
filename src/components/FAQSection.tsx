@@ -2,42 +2,46 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const faqs = [
+export const faqItems = [
   {
     q: "1. What is Avon Angels Home Care?",
-    a: "Avon Angels Home Care is an organisation preparing to provide domiciliary care services to adults in their own homes, with a particular focus on dementia care and mental health support.",
+    a: "Avon Angels Home Care provides compassionate, person-centred non-medical home support services to adults in their own homes across Stratford-upon-Avon and Warwickshire, with a particular focus on dementia companionship and mental health support.",
   },
   {
-    q: "2. Which age groups will you support?",
-    a: "Our proposed service is intended for adults aged 18–65 and adults aged 65 and above.",
+    q: "2. Which age groups do you support?",
+    a: "Our support services are intended for adults aged 18–65 and adults aged 65 and above.",
   },
   {
-    q: "3. Do you provide dementia care?",
-    a: "Dementia care is one of our proposed specialist areas. We aim to support adults living with dementia through compassionate, individualised support.",
+    q: "3. Do you provide dementia companionship and support?",
+    a: "Yes. Supporting adults living with dementia through compassionate companionship, familiar daily routines, reassurance and memory-stimulating activities is one of our core specialist areas.",
   },
   {
     q: "4. Do you support adults with mental health needs?",
-    a: "Yes. Mental health support is one of our proposed service areas, with a focus on promoting emotional wellbeing, confidence and independence.",
+    a: "Yes. Mental health wellbeing support is one of our main service areas, with a focus on listening, emotional encouragement, positive daily routines, confidence and independence.",
   },
   {
-    q: "5. Will you provide personal care?",
-    a: "Personal care is included within our proposed service model, subject to obtaining the necessary CQC registration.",
+    q: "5. What daily living and companionship services do you provide?",
+    a: "We provide friendly conversation, hobbies, community outings, meal preparation, shopping arrangements, light housekeeping and support maintaining a comfortable home environment.",
   },
   {
-    q: "6. Are you CQC registered?",
-    a: "Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). We are not yet a CQC-registered provider.",
+    q: "6. Can I enquire about your services?",
+    a: "Yes. You can contact our team by phone or WhatsApp (+44 7500 111987), email (hello@avonangels.co.uk), or our online Contact Us form to discuss your needs and make an enquiry.",
   },
   {
-    q: "7. Can I enquire about your services?",
-    a: "Yes. You can contact our team to discuss our proposed services and make an enquiry.",
+    q: "7. Where are your services available?",
+    a: "Our home support services are available across Stratford-upon-Avon, Warwick, Royal Leamington Spa, Kenilworth, Alcester and surrounding Warwickshire communities. Please contact us for further information.",
   },
   {
-    q: "8. Where will your services be available?",
-    a: "Our proposed services will be available within our designated geographical service area. Please contact us for further information.",
+    q: "8. What is personalised home support?",
+    a: "Personalised home support means adapting assistance around each adult's daily routines, privacy, cultural background, personal preferences and goals rather than using a one-size-fits-all approach.",
   },
   {
-    q: "9. When will services commence?",
-    a: "Regulated personal care services will only commence once the necessary CQC registration has been granted and the organisation is ready to operate.",
+    q: "9. Can I enquire on behalf of an elderly parent or relative?",
+    a: "Yes. Families and representatives are welcome to contact us to learn about our home support services, discuss options and ask questions on behalf of a loved one.",
+  },
+  {
+    q: "10. What should families consider when choosing a home support provider?",
+    a: "Important considerations include ensuring the support matches your relative's daily routines and preferences, understanding how individual choices and dignity are respected, and checking safeguarding, equality and staff training standards.",
   },
 ];
 
@@ -66,7 +70,7 @@ const FAQSection = () => {
             Frequently Asked <span className="text-gradient">Questions</span>
           </h2>
           <p className="font-body text-muted-foreground text-base sm:text-lg">
-            Clear information about our proposed domiciliary care services and CQC registration status.
+            Clear answers about our compassionate home support services, target support groups, service areas and enquiry process.
           </p>
         </motion.div>
 
@@ -77,7 +81,7 @@ const FAQSection = () => {
           className="max-w-3xl mx-auto"
         >
           <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((faq, i) => (
+            {faqItems.map((faq, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}

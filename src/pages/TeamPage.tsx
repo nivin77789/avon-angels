@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
-import { GraduationCap, Heart, Users, CheckCircle2, Sparkles } from "lucide-react";
+import SEOHead from "@/components/SEOHead";
+import { GraduationCap, Heart, Users, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import teamImg from "@/assets/team.webp";
 
@@ -15,15 +16,23 @@ const trainingPriorities = [
   "Mental health awareness.",
   "Equality and diversity.",
   "Health and safety.",
-  "Infection prevention and control.",
-  "Moving and handling, where relevant.",
-  "Person-centred care.",
+  "Food hygiene and safe meal preparation.",
+  "Person-centred support.",
   "Communication skills.",
 ];
 
 const TeamPage = () => {
   return (
     <>
+      <SEOHead
+        title="Our Team & Training Priorities | Avon Angels Home Care"
+        description="Learn about Avon Angels Home Care's commitment to compassionate staff, training priorities in safeguarding, dementia and mental health awareness, and ongoing staff support."
+        path="/team"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Our Team", path: "/team" },
+        ]}
+      />
       <ScrollProgress />
       <Header />
 
@@ -77,9 +86,12 @@ const TeamPage = () => {
             >
               <img
                 src={teamImg}
-                alt="Avon Angels Home Care Team"
+                alt="Dedicated care staff representing Avon Angels Home Care's values"
+                width={1920}
+                height={1048}
                 className="w-full h-[320px] sm:h-[400px] object-contain bg-muted/20"
                 loading="lazy"
+                decoding="async"
               />
             </motion.div>
           </div>

@@ -5,28 +5,29 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
-import { Brain, Sparkles, HandHeart, Users, Home, CheckCircle2, ArrowRight, ShieldAlert } from "lucide-react";
+import SEOHead from "@/components/SEOHead";
+import { ORG_ID, SITE_URL } from "@/data/siteConfig";
+import { Brain, Sparkles, Users, Home, CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const proposedServices = [
+const supportServices = [
   {
     id: "dementia-care",
     number: "01",
-    badge: "Dementia Care",
+    badge: "Dementia Support",
     icon: Brain,
     heading: "Compassionate Support for Adults Living with Dementia",
     paragraphs: [
       "Living with dementia can bring changes to memory, communication, understanding and everyday routines. We recognise that these changes can affect both adults and their families.",
-      "At Avon Angels Home Care, our proposed dementia care service aims to provide compassionate and individualised support that recognises each person's abilities, preferences and circumstances.",
+      "At Avon Angels Home Care, our dementia companionship and support service provides compassionate and individualised help that recognises each person's abilities, preferences and circumstances.",
       "We understand the importance of familiarity, patience and reassurance when supporting someone living with dementia.",
     ],
-    listTitle: "Our proposed support includes:",
+    listTitle: "Our support includes:",
     items: [
       "Assistance with everyday routines.",
-      "Support with personal care.",
       "Encouraging independence and existing abilities.",
       "Providing reassurance and emotional support.",
-      "Encouraging meaningful activities.",
+      "Encouraging meaningful activities and memory engagement.",
       "Supporting communication and social interaction.",
       "Promoting dignity and personal choice.",
     ],
@@ -42,9 +43,9 @@ const proposedServices = [
     heading: "Supporting Mental Health and Emotional Wellbeing",
     paragraphs: [
       "Mental health can influence how a person thinks, feels and manages everyday life. We recognise that every person's experience is different and that appropriate support can play an important role in promoting wellbeing.",
-      "Our proposed mental health support service aims to help adults maintain their independence, confidence and involvement in everyday activities.",
+      "Our mental health support service helps adults maintain their independence, confidence and involvement in everyday activities.",
     ],
-    listTitle: "Our proposed support includes:",
+    listTitle: "Our support includes:",
     items: [
       "Emotional support and understanding.",
       "Encouraging positive daily routines.",
@@ -59,38 +60,16 @@ const proposedServices = [
       "To promote emotional wellbeing, confidence and independence through respectful and person-centred support.",
   },
   {
-    id: "personal-care",
-    number: "03",
-    badge: "Personal Care",
-    icon: HandHeart,
-    heading: "Personal Care with Dignity and Respect",
-    paragraphs: [
-      "We recognise that some adults may require assistance with personal care activities to maintain their health, comfort and everyday wellbeing.",
-      "Our proposed personal care service will focus on providing support in a respectful and sensitive manner, protecting privacy and encouraging independence wherever possible.",
-    ],
-    listTitle: "Proposed areas of support include:",
-    items: [
-      "Assistance with washing and bathing.",
-      "Dressing and undressing.",
-      "Personal hygiene.",
-      "Toileting and continence support.",
-      "Assistance with grooming.",
-      "Support with everyday personal routines.",
-    ],
-    closingLabel: "",
-    closingText: "Every person's preferences and dignity will remain central to the support provided.",
-  },
-  {
     id: "companionship-support",
-    number: "04",
+    number: "03",
     badge: "Companionship Support",
     icon: Users,
     heading: "Meaningful Connections and Companionship",
     paragraphs: [
       "Social interaction and meaningful relationships are important aspects of emotional wellbeing.",
-      "Our proposed companionship service aims to help adults feel connected, valued and involved in their communities.",
+      "Our companionship service helps adults feel connected, valued and involved in their communities.",
     ],
-    listTitle: "Proposed support includes:",
+    listTitle: "Support includes:",
     items: [
       "Friendly conversation.",
       "Social interaction.",
@@ -104,15 +83,15 @@ const proposedServices = [
   },
   {
     id: "daily-living-support",
-    number: "05",
+    number: "04",
     badge: "Daily Living Support",
     icon: Home,
     heading: "Helping with Everyday Living",
     paragraphs: [
       "We understand that everyday activities can sometimes become challenging without the right assistance.",
-      "Our proposed daily living support aims to help adults maintain their routines and continue living comfortably in their own homes.",
+      "Our daily living support helps adults maintain their routines and continue living comfortably in their own homes.",
     ],
-    listTitle: "Proposed support includes:",
+    listTitle: "Support includes:",
     items: [
       "Meal preparation.",
       "Assistance with everyday household routines.",
@@ -126,16 +105,36 @@ const proposedServices = [
 ];
 
 const ServicesPage = () => {
+  const servicesSchema = supportServices.map((s) => ({
+    "@type": "Service",
+    "@id": `${SITE_URL}/services#${s.id}`,
+    name: s.badge,
+    serviceType: s.badge,
+    description: s.paragraphs[0],
+    provider: { "@id": ORG_ID },
+    url: `${SITE_URL}/services#${s.id}`,
+  }));
+
   return (
     <>
+      <SEOHead
+        title="Our Home Support Services | Avon Angels Home Care"
+        description="Explore Avon Angels Home Care's non-medical support services for adults aged 18+: Dementia Support, Mental Health Support, Companionship Support and Daily Living Support."
+        path="/services"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Our Services", path: "/services" },
+        ]}
+        schema={servicesSchema}
+      />
       <ScrollProgress />
       <Header />
 
       <PageHero
-        badge="Our Proposed Services"
+        badge="Our Support Services"
         title="How We Can"
         highlight="Support You"
-        description="Our proposed domiciliary care services will focus on providing personalised support to adults aged 18 and above in the comfort and familiarity of their own homes."
+        description="Our non-medical home support services focus on providing personalised companionship, wellbeing and everyday living support to adults aged 18 and above in the comfort and familiarity of their own homes."
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Our Services" },
@@ -150,7 +149,7 @@ const ServicesPage = () => {
       <section className="py-5 bg-card border-b border-border/60 sticky top-[68px] z-30 backdrop-blur-md">
         <div className="container">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {proposedServices.map((s) => (
+            {supportServices.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
@@ -167,7 +166,7 @@ const ServicesPage = () => {
       {/* Detailed Service Sections */}
       <section className="py-16 sm:py-24 bg-background">
         <div className="container space-y-12 sm:space-y-16">
-          {proposedServices.map((service, index) => {
+          {supportServices.map((service, index) => {
             const Icon = service.icon;
             const isAlt = index % 2 === 1;
             return (
@@ -236,7 +235,7 @@ const ServicesPage = () => {
                         </Link>
                         <a
                           href={`https://wa.me/447500111987?text=${encodeURIComponent(
-                            `Hello Avon Angels Home Care, I would like to enquire about your proposed ${service.badge} service.`
+                            `Hello Avon Angels Home Care, I would like to enquire about your ${service.badge} service.`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -251,14 +250,6 @@ const ServicesPage = () => {
               </div>
             );
           })}
-
-          {/* CQC Notice Banner */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-card border border-amber-500/30 flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-            <p className="text-xs sm:text-sm font-body text-muted-foreground leading-relaxed">
-              Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). The organisation is not currently CQC registered. Regulated activities will only commence once the necessary registration has been granted.
-            </p>
-          </div>
         </div>
       </section>
 

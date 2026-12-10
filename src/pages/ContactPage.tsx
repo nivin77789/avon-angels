@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
+import { ORG_ID, SITE_URL } from "@/data/siteConfig";
 import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 
 const contactCards = [
@@ -47,8 +49,26 @@ const contactCards = [
 ];
 
 const ContactPage = () => {
+  const contactPageSchema = {
+    "@type": "ContactPage",
+    "@id": `${SITE_URL}/contact#contactpage`,
+    url: `${SITE_URL}/contact`,
+    name: "Contact Avon Angels Home Care",
+    mainEntity: { "@id": ORG_ID },
+  };
+
   return (
     <>
+      <SEOHead
+        title="Contact Us & Make an Enquiry | Avon Angels Home Care"
+        description="Get in touch with Avon Angels Home Care by telephone (+44 7500 111987), WhatsApp, email (hello@avonangels.co.uk) or our online enquiry form."
+        path="/contact"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ]}
+        schema={contactPageSchema}
+      />
       <ScrollProgress />
       <Header />
 

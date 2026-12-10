@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
 import { Users, HeartHandshake, CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -21,8 +22,8 @@ const group1Focus = [
 const group2Focus = [
   "Supporting independence.",
   "Promoting dignity and comfort.",
-  "Assistance with everyday personal needs.",
-  "Dementia-related support.",
+  "Assistance with daily living and meal preparation.",
+  "Dementia-related companionship support.",
   "Encouraging social interaction.",
   "Supporting familiar routines.",
   "Promoting emotional wellbeing.",
@@ -31,6 +32,15 @@ const group2Focus = [
 const WhoWeSupportPage = () => {
   return (
     <>
+      <SEOHead
+        title="Who We Support: Adults Aged 18–65 & 65+ | Avon Angels Home Care"
+        description="Avon Angels Home Care intends to support adults aged 18–65 and adults aged 65+ experiencing dementia, mental health challenges or difficulties managing daily independence."
+        path="/who-we-support"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Who We Support", path: "/who-we-support" },
+        ]}
+      />
       <ScrollProgress />
       <Header />
 
@@ -124,10 +134,10 @@ const WhoWeSupportPage = () => {
                 </h2>
                 <div className="space-y-4 text-sm sm:text-base font-body text-muted-foreground leading-relaxed mb-6">
                   <p>
-                    As people grow older, their support needs may change. Some adults may require assistance with personal care, everyday routines or living with conditions such as dementia.
+                    As people grow older, their support needs may change. Some adults may benefit from friendly companionship, assistance with everyday household routines or compassionate support when living with conditions such as dementia.
                   </p>
                   <p>
-                    Our proposed service aims to provide older adults with respectful and compassionate support that recognises their individual needs and preferences.
+                    Our service provides older adults with respectful and compassionate support that recognises their individual needs and preferences.
                   </p>
                   <p className="text-foreground/90 font-medium">
                     We believe that age should never affect a person's right to choice, dignity and respect.

@@ -1,47 +1,39 @@
 import { motion, useInView, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Brain, Sparkles, HandHeart, Users, Home, ArrowRight } from "lucide-react";
+import { Brain, Sparkles, Users, Home, ArrowRight } from "lucide-react";
 
 const services = [
   {
     id: "dementia-care",
     icon: Brain,
-    title: "Dementia Care",
-    tag: "Proposed Service",
-    desc: "We aim to support adults living with dementia through compassionate and understanding care. Our approach will focus on maintaining familiar routines, promoting independence and providing reassurance in a comfortable home environment.",
+    title: "Dementia Care & Companionship",
+    tag: "Support Service",
+    desc: "We support adults living with dementia through compassionate companionship and reassurance. Our approach focuses on maintaining familiar routines, encouraging memory engagement and promoting independence at home.",
     gradient: "from-emerald-400/20 to-teal-500/10",
   },
   {
     id: "mental-health-support",
     icon: Sparkles,
     title: "Mental Health Support",
-    tag: "Proposed Service",
-    desc: "We aim to support adults experiencing mental health challenges by promoting emotional wellbeing, confidence and independence. We recognise the importance of listening, understanding and providing respectful support.",
+    tag: "Support Service",
+    desc: "We support adults experiencing mental health challenges by promoting emotional wellbeing, confidence and independence. We recognise the importance of listening, understanding and providing respectful support.",
     gradient: "from-teal-400/20 to-cyan-500/10",
-  },
-  {
-    id: "personal-care",
-    icon: HandHeart,
-    title: "Personal Care",
-    tag: "Proposed Service",
-    desc: "Our proposed personal care service will include assistance with everyday personal needs, while respecting each person's dignity, privacy and preferences.",
-    gradient: "from-cyan-400/20 to-emerald-500/10",
   },
   {
     id: "companionship-support",
     icon: Users,
     title: "Companionship Support",
-    tag: "Proposed Service",
-    desc: "We recognise the importance of social interaction and meaningful relationships. Our proposed companionship support will encourage conversation, engagement and participation in everyday activities.",
+    tag: "Support Service",
+    desc: "We recognise the importance of social interaction and meaningful relationships. Our companionship support encourages conversation, hobbies, community outings and participation in everyday activities.",
     gradient: "from-emerald-400/20 to-green-500/10",
   },
   {
     id: "daily-living-support",
     icon: Home,
     title: "Daily Living Support",
-    tag: "Proposed Service",
-    desc: "We aim to assist adults with everyday routines, including meal preparation and maintaining a comfortable living environment, according to their assessed needs.",
+    tag: "Support Service",
+    desc: "We assist adults with everyday routines, including nutritious meal preparation, shopping arrangements, light housekeeping and maintaining a comfortable living environment.",
     gradient: "from-green-400/20 to-teal-500/10",
   },
 ];
@@ -200,11 +192,11 @@ const ServicesSection = () => {
             How We Can <span className="text-gradient">Support You</span>
           </h2>
           <p className="font-body text-muted-foreground text-base sm:text-lg leading-relaxed">
-            Our proposed domiciliary care services will focus on providing personalised support to adults aged 18 and above.
+            Our non-medical home support services focus on providing personalised companionship, wellbeing and everyday living support to adults aged 18 and above.
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {services.map((s, i) => (
             <Card3D key={s.id} service={s} index={i} isInView={isInView} />
           ))}

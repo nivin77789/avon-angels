@@ -71,7 +71,9 @@ const AboutSection = () => {
             >
               <img
                 src={aboutImg}
-                alt="Welcome to Avon Angels Home Care"
+                alt="Supportive home care interaction representing dignity and companionship"
+                width={1920}
+                height={1059}
                 className="w-full h-[280px] sm:h-[380px] lg:h-[480px] object-cover"
                 loading="lazy"
                 decoding="async"

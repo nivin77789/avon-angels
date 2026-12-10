@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
 import { ShieldCheck, Heart, Compass, Eye, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import aboutImg from "@/assets/about-team.webp";
@@ -22,6 +23,15 @@ const commitments = [
 const AboutPage = () => {
   return (
     <>
+      <SEOHead
+        title="About Us | Mission, Vision & Values | Avon Angels Home Care"
+        description="Learn about Avon Angels Home Care, our mission, vision, person-centred philosophy of care, and commitment to supporting dignity and independence for adults."
+        path="/about"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]}
+      />
       <ScrollProgress />
       <Header />
 
@@ -53,9 +63,12 @@ const AboutPage = () => {
             >
               <img
                 src={aboutImg}
-                alt="Avon Angels Home Care"
+                alt="Avon Angels Home Care compassionate support in the comfort of home"
+                width={1920}
+                height={1059}
                 className="w-full h-[300px] sm:h-[400px] object-cover"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent" />
             </motion.div>

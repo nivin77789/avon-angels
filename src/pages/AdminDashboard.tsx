@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { LogOut, Bell, Trash2, Eye, CheckCircle, Clock, User, Phone, Mail, MapPin, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import SEOHead from "@/components/SEOHead";
 
 interface Assessment {
   id: string;
@@ -68,6 +69,12 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Admin Dashboard | Avon Angels Home Care"
+        description="Restricted administrative dashboard."
+        path="/admin/dashboard"
+        robots="noindex, nofollow"
+      />
       {/* Top bar */}
       <header className="sticky top-0 z-50 bg-card/80 backdrop-blur-xl border-b border-border/50">
         <div className="container flex items-center justify-between h-16">

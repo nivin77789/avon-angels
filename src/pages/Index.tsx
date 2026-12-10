@@ -6,10 +6,12 @@ import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhoWeSupportSection from "@/components/WhoWeSupportSection";
 import ScrollProgress from "@/components/ScrollProgress";
+import SEOHead from "@/components/SEOHead";
 
 // Lazy-load sections below the fold for optimal performance
 const WhyChooseSection = lazy(() => import("@/components/WhyChooseSection"));
 const ValuesSection = lazy(() => import("@/components/ValuesSection"));
+const HomeInsightsSection = lazy(() => import("@/components/HomeInsightsSection"));
 const CTASection = lazy(() => import("@/components/CTASection"));
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -20,18 +22,30 @@ const LeadPopupModal = lazy(() => import("@/components/LeadPopupModal"));
 
 const Index = () => (
   <>
+    <SEOHead
+      title="Avon Angels Home Care | Compassionate Home Care Services"
+      description="Discover Avon Angels Home Care, providing compassionate and personalised home care services for adults living with dementia and mental health needs. Explore our proposed services and contact our team."
+      path="/"
+      breadcrumbs={[{ name: "Home", path: "/" }]}
+    />
     <ScrollProgress />
     <Header />
-    <HeroSection />
-    <TrustMarquee />
-    <AboutSection />
-    <ServicesSection />
-    <WhoWeSupportSection />
+    <main>
+      <HeroSection />
+      <TrustMarquee />
+      <AboutSection />
+      <ServicesSection />
+      <WhoWeSupportSection />
+
+      <Suspense fallback={null}>
+        <WhyChooseSection />
+        <ValuesSection />
+        <HomeInsightsSection />
+        <CTASection />
+      </Suspense>
+    </main>
 
     <Suspense fallback={null}>
-      <WhyChooseSection />
-      <ValuesSection />
-      <CTASection />
       <Footer />
       <Chatbot />
       <WhatsAppWidget />

@@ -11,20 +11,20 @@ interface Message {
 
 const quickReplies = [
   "What is Avon Angels Home Care?",
-  "Are you CQC registered?",
-  "What services are proposed?",
-  "Which age groups will you support?",
+  "What services do you offer?",
+  "Which age groups do you support?",
+  "How can I contact you?",
 ];
 
 const botResponses: Record<string, string> = {
   "what is avon angels home care?":
-    "Avon Angels Home Care is an organisation preparing to provide domiciliary care services to adults in their own homes, with a particular focus on dementia care and mental health support.",
-  "are you cqc registered?":
-    "Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). We are not yet a CQC-registered provider. Regulated personal care services will only commence once necessary registration has been granted.",
-  "what services are proposed?":
-    "Our proposed areas of support include Dementia Care, Mental Health Support, Personal Care, Companionship Support, and Daily Living Support for adults aged 18 and above.",
-  "which age groups will you support?":
-    "Our proposed service is intended for adults aged 18–65 and adults aged 65 and above.",
+    "Avon Angels Home Care provides compassionate, person-centred home support services to adults in their own homes across Stratford-upon-Avon and Warwickshire, with a particular focus on dementia companionship and mental health support.",
+  "what services do you offer?":
+    "Our non-medical home support services include Dementia Companionship & Support, Mental Health Support, Companionship Support, and Daily Living Support for adults aged 18 and above.",
+  "which age groups do you support?":
+    "We support adults aged 18–65 and adults aged 65 and above.",
+  "how can i contact you?":
+    "You can call or message us on WhatsApp at +44 7500 111987, email hello@avonangels.co.uk, or complete the Contact Us form on our website.",
 };
 
 const getReply = (msg: string): string => {
@@ -32,21 +32,19 @@ const getReply = (msg: string): string => {
   for (const [key, val] of Object.entries(botResponses)) {
     if (lower.includes(key.replace("?", "").slice(0, 15))) return val;
   }
-  if (lower.includes("cqc") || lower.includes("register") || lower.includes("commence") || lower.includes("when"))
-    return botResponses["are you cqc registered?"];
-  if (lower.includes("service") || lower.includes("dementia") || lower.includes("mental") || lower.includes("personal") || lower.includes("companion") || lower.includes("daily"))
-    return botResponses["what services are proposed?"];
+  if (lower.includes("service") || lower.includes("dementia") || lower.includes("mental") || lower.includes("companion") || lower.includes("daily"))
+    return botResponses["what services do you offer?"];
   if (lower.includes("age") || lower.includes("18") || lower.includes("65") || lower.includes("who"))
-    return botResponses["which age groups will you support?"];
-  if (lower.includes("enquir") || lower.includes("contact") || lower.includes("area"))
-    return "You can contact our team at +44 7500 111987, email hello@avonangels.co.uk, or use the Contact Us page to discuss our proposed services and make an enquiry.";
+    return botResponses["which age groups do you support?"];
+  if (lower.includes("enquir") || lower.includes("contact") || lower.includes("area") || lower.includes("phone") || lower.includes("email"))
+    return botResponses["how can i contact you?"];
   if (lower.includes("whatsapp"))
     return "You can message us directly on WhatsApp at +44 7500 111987 or click the WhatsApp widget at the bottom left.";
   if (lower.includes("hello") || lower.includes("hi"))
     return "Hello! 👋 Welcome to Avon Angels Home Care. How can I help you today?";
   if (lower.includes("thank"))
     return "You're welcome! Please let us know if you have any further questions.";
-  return "Thank you for your message! You can call us on +44 7500 111987, email hello@avonangels.co.uk, or complete our Contact Us form to discuss our proposed services.";
+  return "Thank you for your message! You can call us on +44 7500 111987, email hello@avonangels.co.uk, or complete our Contact Us form to discuss our home support services.";
 };
 
 const Chatbot = () => {

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUp, Phone, Mail, MapPin, MessageCircle, ShieldAlert } from "lucide-react";
+import { ArrowUp, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import avonLogo from "@/assets/avon_angels.webp";
 import { Link } from "react-router-dom";
 
@@ -8,19 +8,20 @@ const quickLinksCol1 = [
   { label: "About Us", path: "/about" },
   { label: "Our Services", path: "/services" },
   { label: "Who We Support", path: "/who-we-support" },
+  { label: "Areas We Cover", path: "/areas" },
 ];
 
 const quickLinksCol2 = [
   { label: "Our Approach", path: "/our-approach" },
   { label: "Our Team", path: "/team" },
+  { label: "Care Advice & Blog", path: "/blog" },
   { label: "FAQs", path: "/faq" },
   { label: "Contact Us", path: "/contact" },
 ];
 
-const proposedServiceLinks = [
-  { label: "Dementia Care", path: "/services#dementia-care" },
+const serviceLinks = [
+  { label: "Dementia Support", path: "/services#dementia-care" },
   { label: "Mental Health Support", path: "/services#mental-health-support" },
-  { label: "Personal Care", path: "/services#personal-care" },
   { label: "Companionship Support", path: "/services#companionship-support" },
   { label: "Daily Living Support", path: "/services#daily-living-support" },
 ];
@@ -30,7 +31,6 @@ const Footer = () => {
 
   return (
     <footer className="section-dark pt-16 pb-8 relative overflow-hidden">
-      {/* Grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.02]"
         style={{
@@ -39,14 +39,13 @@ const Footer = () => {
           backgroundSize: "50px 50px",
         }}
       />
-      {/* Glow orb */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] rounded-full pointer-events-none opacity-40"
         style={{ background: "radial-gradient(ellipse, hsl(160 84% 39% / 0.12), transparent 70%)" }}
       />
 
       <div className="container relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Company bio */}
           <motion.div
             className="lg:col-span-2"
@@ -57,17 +56,17 @@ const Footer = () => {
           >
             <div className="flex items-center gap-2 mb-4">
               <Link to="/" className="inline-block">
-                <img src={avonLogo} alt="Avon Angels Home Care" className="h-12 w-auto" />
+                <img src={avonLogo} alt="Avon Angels Home Care Logo" width={58} height={48} className="h-12 w-auto" loading="lazy" />
               </Link>
             </div>
             <h4 className="font-display font-semibold text-primary-foreground text-base mb-2">
               Avon Angels Home Care
             </h4>
             <p className="text-sm font-body text-primary-foreground/75 leading-relaxed mb-2 max-w-sm">
-              Compassionate and person-centred domiciliary care for adults.
+              Compassionate and person-centred home support for adults.
             </p>
             <p className="text-sm font-body text-primary-foreground/55 leading-relaxed mb-5 max-w-sm">
-              Our proposed areas of support include dementia care, mental health support, personal care, companionship and daily living support.
+              Our areas of support include dementia companionship, mental health support, companionship and daily living support across Stratford-upon-Avon and Warwickshire.
             </p>
             <div className="space-y-2">
               <a
@@ -138,16 +137,16 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Proposed Services Links */}
+          {/* Services Links */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Proposed Services</h4>
+            <h4 className="font-display font-semibold text-primary-foreground mb-5 text-sm">Our Services</h4>
             <div className="space-y-2.5">
-              {proposedServiceLinks.map((s) => (
+              {serviceLinks.map((s) => (
                 <Link
                   key={s.label}
                   to={s.path}
@@ -160,19 +159,12 @@ const Footer = () => {
           </motion.div>
         </div>
 
-        {/* CQC Registration Statement */}
-        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/15 flex items-start gap-3">
-          <ShieldAlert className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm font-body text-primary-foreground/80 leading-relaxed">
-            <strong className="text-primary-foreground font-semibold">Registration Statement: </strong>
-            Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). The organisation is not currently CQC registered. Regulated activities will only commence once the necessary registration has been granted.
-          </p>
-        </div>
-
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-body text-primary-foreground/45">
-            © {new Date().getFullYear()} Avon Angels Home Care. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-body text-primary-foreground/50">
+            <span>© {new Date().getFullYear()} Avon Angels Home Care. All rights reserved.</span>
+            <Link to="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</Link>
+            <Link to="/complaints-policy" className="hover:text-accent transition-colors">Complaints Procedure</Link>
+          </div>
           <motion.button
             whileHover={{ scale: 1.15, y: -4, rotate: 5 }}
             whileTap={{ scale: 0.95 }}

@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone, ShieldAlert, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Phone, Heart, Sparkles } from "lucide-react";
 import heroImg from "@/assets/hero-homecare.webp";
 import heroMobileImg from "@/assets/hero-mobile.webp";
 import { Link } from "react-router-dom";
@@ -26,7 +26,9 @@ const HeroSection = () => {
           <source media="(min-width: 1024px)" srcSet={heroImg} type="image/webp" />
           <img
             src={heroImg}
-            alt="Avon Angels Home Care"
+            alt="Carer sharing a warm conversation with an older adult at home"
+            width={1920}
+            height={1071}
             className="w-full h-full object-cover object-top sm:object-center"
             loading="eager"
             // @ts-expect-error fetchpriority is supported in modern browsers
@@ -59,7 +61,7 @@ const HeroSection = () => {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md mb-5 shadow-xs"
           >
             <Heart className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Avon Angels Home Care • Person-Centred Domiciliary Support</span>
+            <span>Avon Angels Home Care • Person-Centred Home Support</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -81,13 +83,13 @@ const HeroSection = () => {
             className="space-y-3 text-sm sm:text-base lg:text-lg font-body text-primary-foreground/85 mb-7 max-w-2xl leading-relaxed"
           >
             <p className="font-medium text-primary-foreground/95">
-              Providing compassionate, personalised home care support for adults living with dementia and mental health needs.
+              Providing compassionate, personalised home support for adults living with dementia and mental health needs.
             </p>
             <p>
-              At Avon Angels Home Care, we believe everyone deserves to live with dignity, respect and independence. Our proposed domiciliary care services are designed to support adults in the comfort and familiarity of their own homes.
+              At Avon Angels Home Care, we believe everyone deserves to live with dignity, respect and independence. Our home support services are designed to help adults thrive in the comfort and familiarity of their own homes.
             </p>
             <p>
-              We aim to provide individualised support that recognises each person's needs, preferences and personal circumstances.
+              We provide individualised support that recognises each person's needs, preferences and personal circumstances.
             </p>
           </motion.div>
 
@@ -96,7 +98,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.45 }}
-            className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mb-7"
+            className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
           >
             <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.98 }} className="relative group w-full sm:w-auto">
               <div className="absolute -inset-1 rounded-full bg-accent/40 blur-lg opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
@@ -123,19 +125,6 @@ const HeroSection = () => {
                 </Link>
               </Button>
             </motion.div>
-          </motion.div>
-
-          {/* CQC Registration Statement */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="p-3.5 sm:p-4 rounded-2xl glass-dark border border-amber-400/30 max-w-2xl flex items-start gap-3 shadow-lg backdrop-blur-md"
-          >
-            <ShieldAlert className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-            <p className="text-xs sm:text-sm font-body text-primary-foreground/90 leading-relaxed">
-              Avon Angels Home Care is currently applying for registration with the Care Quality Commission (CQC). We are not yet CQC registered.
-            </p>
           </motion.div>
         </div>
       </motion.div>

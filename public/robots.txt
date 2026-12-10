@@ -1,14 +1,62 @@
+# Robots.txt for Avon Angels Home Care
+# Canonical Domain: https://www.avonangelshomecare.com
+#
+# Note on OpenAI crawlers:
+# - OAI-SearchBot is used for real-time ChatGPT search discovery and citations.
+# - GPTBot is used for OpenAI model training and broader automated crawling.
+# Both are explicitly permitted below for public pages while private /admin routes are disallowed.
+
+# Traditional Search Engines
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
 
+# AI Search Discovery & Answer Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# AI Model Training & Broad Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Social Preview Crawlers
 User-agent: Twitterbot
 Allow: /
+Disallow: /admin
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /admin
 
+# Default rule for all other crawlers
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://www.avonangelshomecare.com/sitemap.xml

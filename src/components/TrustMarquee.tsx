@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Brain, Heart, Users, Home, Sparkles, HandHeart, Scale } from "lucide-react";
+import { ShieldCheck, Brain, Heart, Users, Home, Sparkles, Scale } from "lucide-react";
 
 const items = [
-  { icon: Brain, text: "Dementia Care" },
+  { icon: Brain, text: "Dementia Support" },
   { icon: Sparkles, text: "Mental Health Support" },
-  { icon: HandHeart, text: "Personal Care" },
   { icon: Users, text: "Companionship Support" },
   { icon: Home, text: "Daily Living Support" },
   { icon: Heart, text: "Person-Centred Approach" },

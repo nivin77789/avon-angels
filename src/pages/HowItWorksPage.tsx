@@ -79,7 +79,7 @@ const HowItWorksPage = () => {
                   "Evaluating companionship, daily routine, domestic, and meal preferences",
                   "A gentle home safety and accessibility review",
                   "Answering all questions regarding scheduling and flexible visit plans",
-                  "Formulating a tailored care proposal with zero  pressure to commit",
+                  "Formulating a tailored care proposal with zero pressure to commit",
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />

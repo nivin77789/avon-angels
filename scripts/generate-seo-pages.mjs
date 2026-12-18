@@ -10,7 +10,8 @@ const SITE_URL = "https://www.avonangelshomecare.com";
 const SITE_NAME = "Avon Angels Home Care";
 const SITE_PHONE = "+447500111987";
 const SITE_PHONE_DISPLAY = "+44 7500 111987";
-const SITE_EMAIL = "hello@avonangels.co.uk";
+const SITE_EMAIL = "info@avonangelshomecare.com";
+const SITE_ADDRESS = "Arden Court, Arden Street, Stratford-Upon-Avon, England, CV37 6NT";
 const LOGO_URL = `${SITE_URL}/favicon.png`;
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -35,8 +36,10 @@ const ORG_SCHEMA = {
   email: SITE_EMAIL,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Stratford-upon-Avon",
-    addressRegion: "Warwickshire",
+    streetAddress: "Arden Court, Arden Street",
+    addressLocality: "Stratford-Upon-Avon",
+    addressRegion: "England",
+    postalCode: "CV37 6NT",
     addressCountry: "GB",
   },
   areaServed: [
@@ -437,7 +440,7 @@ const routes = [
     path: "/contact",
     title: "Contact Us & Make an Enquiry | Avon Angels Home Care",
     description:
-      "Get in touch with Avon Angels Home Care by telephone (+44 7500 111987), WhatsApp, email (hello@avonangels.co.uk) or our online enquiry form.",
+      "Get in touch with Avon Angels Home Care by telephone (+44 7500 111987), WhatsApp, email (info@avonangelshomecare.com) or visit Arden Court, Arden Street, Stratford-Upon-Avon, CV37 6NT.",
     type: "website",
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -455,7 +458,7 @@ const routes = [
     bodyHtml: `
       <main>
         <h1>We Are Here to Hear From You</h1>
-        <p>Telephone: ${SITE_PHONE_DISPLAY} | Email: ${SITE_EMAIL} | Service Area: Stratford-upon-Avon, Warwickshire, UK</p>
+        <p>Telephone: ${SITE_PHONE_DISPLAY} | Email: ${SITE_EMAIL} | Address: ${SITE_ADDRESS}</p>
       </main>
     `,
   },

@@ -10,8 +10,8 @@ import { db, ref as dbRef, push } from "@/lib/firebase";
 const contactInfo: { icon: any; label: string; value: string; href?: string }[] = [
   { icon: Phone, label: "Telephone", value: "+44 7500 111987", href: "tel:+447500111987" },
   { icon: MessageSquare, label: "WhatsApp", value: "+44 7500 111987", href: "https://wa.me/447500111987" },
-  { icon: Mail, label: "Email", value: "hello@avonangels.co.uk", href: "mailto:hello@avonangels.co.uk" },
-  { icon: MapPin, label: "Address", value: "Stratford-upon-Avon, Warwickshire, UK" },
+  { icon: Mail, label: "Email", value: "info@avonangelshomecare.com", href: "mailto:info@avonangelshomecare.com" },
+  { icon: MapPin, label: "Address", value: "Arden Court, Arden Street, Stratford-Upon-Avon, England, CV37 6NT" },
 ];
 
 const enquiryTypes = [

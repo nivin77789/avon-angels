@@ -84,13 +84,14 @@ const Footer = () => {
                 <MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp: +44 7500 111987
               </a>
               <a
-                href="mailto:hello@avonangels.co.uk"
+                href="mailto:info@avonangelshomecare.com"
                 className="flex items-center gap-2 text-sm font-body text-primary-foreground/65 hover:text-accent transition-colors"
               >
-                <Mail className="w-4 h-4 text-accent" /> hello@avonangels.co.uk
+                <Mail className="w-4 h-4 text-accent" /> info@avonangelshomecare.com
               </a>
-              <div className="flex items-center gap-2 text-sm font-body text-primary-foreground/65">
-                <MapPin className="w-4 h-4 text-accent" /> Stratford-upon-Avon, Warwickshire, UK
+              <div className="flex items-start gap-2 text-sm font-body text-primary-foreground/65">
+                <MapPin className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                <span>Arden Court, Arden Street, Stratford-Upon-Avon, England, CV37 6NT</span>
               </div>
             </div>
           </motion.div>

@@ -25,7 +25,7 @@ export const faqItems = [
   },
   {
     q: "6. Can I enquire about your services?",
-    a: "Yes. You can contact our team by phone or WhatsApp (+44 7500 111987), email (hello@avonangels.co.uk), or our online Contact Us form to discuss your needs and make an enquiry.",
+    a: "Yes. You can contact our team by phone or WhatsApp (+44 7500 111987), email (info@avonangelshomecare.com), or our online Contact Us form to discuss your needs and make an enquiry.",
   },
   {
     q: "7. Where are your services available?",

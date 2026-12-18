@@ -1,10 +1,11 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Phone, Sparkles, Snowflake } from "lucide-react";
 import heroImg from "@/assets/hero-homecare.webp";
 import heroMobileImg from "@/assets/hero-mobile.webp";
 import { Link } from "react-router-dom";
+import { SantaClausVector, SantaBadgeVector } from "./SantaClausVector";
 
 const HeroSection = () => {
   const ref = useRef(null);
@@ -40,28 +41,32 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent" />
       </motion.div>
 
-      {/* Static ambient glow */}
+      {/* Festive ambient Christmas glow: warm gold, crimson, and evergreen */}
       <div
-        className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full pointer-events-none opacity-20"
-        style={{ background: "radial-gradient(circle, hsl(160 84% 39% / 0.35), transparent 65%)" }}
+        className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full pointer-events-none opacity-25"
+        style={{ background: "radial-gradient(circle, hsl(160 84% 39% / 0.4), transparent 65%)" }}
       />
       <div
-        className="absolute -bottom-1/4 -right-1/4 w-3/4 h-3/4 rounded-full pointer-events-none opacity-15"
-        style={{ background: "radial-gradient(circle, hsl(160 84% 50% / 0.25), transparent 60%)" }}
+        className="absolute -bottom-1/4 -right-1/4 w-3/4 h-3/4 rounded-full pointer-events-none opacity-20"
+        style={{ background: "radial-gradient(circle, rgba(220, 38, 38, 0.28), transparent 60%)" }}
+      />
+      <div
+        className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none opacity-20"
+        style={{ background: "radial-gradient(circle, rgba(251, 191, 36, 0.25), transparent 65%)" }}
       />
 
       {/* Content */}
       <motion.div className="relative z-20 container pt-28 pb-16 sm:py-32 lg:py-24" style={{ y: textY, opacity }}>
         <div className="max-w-3xl">
-          {/* Eyebrow pill */}
+          {/* Festive Christmas Eyebrow pill */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md mb-5 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-600/25 via-emerald-500/20 to-amber-500/25 border border-amber-300/40 text-amber-200 text-xs font-semibold backdrop-blur-md mb-5 shadow-md"
           >
-            <Heart className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Avon Angels Home Care • Person-Centred Home Support</span>
+            <Snowflake className="w-3.5 h-3.5 text-amber-300" />
+            <span>Season’s Greetings • Avon Angels Home Care</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -72,7 +77,9 @@ const HeroSection = () => {
             className="text-[32px] xs:text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-primary-foreground leading-[1.12] tracking-tight mb-5"
           >
             Compassionate Care.{" "}
-            <span className="text-accent block sm:inline">Supporting Independent Living.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-emerald-400 block sm:inline">
+              Supporting Independent Living.
+            </span>
           </motion.h1>
 
           {/* Subheading & Intro Paragraphs */}
@@ -101,14 +108,14 @@ const HeroSection = () => {
             className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
           >
             <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.98 }} className="relative group w-full sm:w-auto">
-              <div className="absolute -inset-1 rounded-full bg-accent/40 blur-lg opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-red-500/45 via-amber-400/40 to-emerald-500/45 blur-lg opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
               <Button
                 size="lg"
                 asChild
-                className="w-full sm:w-auto relative bg-accent text-accent-foreground hover:bg-accent/90 font-body text-sm sm:text-base px-7 sm:px-8 py-5 sm:py-6 rounded-full shadow-xl font-semibold transition-all duration-300"
+                className="w-full sm:w-auto relative bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border border-amber-300/35 text-white font-body text-sm sm:text-base px-7 sm:px-8 py-5 sm:py-6 rounded-full shadow-xl font-semibold transition-all duration-300"
               >
                 <Link to="/services">
-                  <Sparkles className="w-4 h-4 mr-2" />
+                  <Sparkles className="w-4 h-4 mr-2 text-amber-200" />
                   Discover Our Services <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Link>
               </Button>
@@ -118,14 +125,56 @@ const HeroSection = () => {
               <Button
                 size="lg"
                 asChild
-                className="w-full sm:w-auto bg-primary-foreground/10 border border-primary-foreground/35 text-primary-foreground hover:bg-primary-foreground/20 font-body text-sm sm:text-base px-7 sm:px-8 py-5 sm:py-6 rounded-full backdrop-blur-md transition-all duration-300 font-semibold"
+                className="w-full sm:w-auto bg-red-600/25 border border-amber-300/40 text-primary-foreground hover:bg-red-600/40 font-body text-sm sm:text-base px-7 sm:px-8 py-5 sm:py-6 rounded-full backdrop-blur-md transition-all duration-300 font-semibold"
               >
                 <Link to="/contact">
-                  <Phone className="w-4 h-4 mr-2" /> Contact Us
+                  <Phone className="w-4 h-4 mr-2 text-amber-200" /> Contact Us
                 </Link>
               </Button>
             </motion.div>
           </motion.div>
+
+          {/* Mobile/Tablet Santa Claus Greeting Banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="lg:hidden mt-7 p-4 rounded-2xl glass-dark border border-amber-300/35 flex items-center gap-3.5 shadow-xl backdrop-blur-md"
+          >
+            <SantaBadgeVector className="w-12 h-12 flex-shrink-0 drop-shadow-md" />
+            <div>
+              <div className="text-xs font-display font-bold text-amber-200 flex items-center gap-1.5">
+                <Snowflake className="w-3.5 h-3.5 text-amber-300" /> Merry Christmas from Avon Angels
+              </div>
+              <p className="text-xs font-body text-primary-foreground/80 leading-relaxed mt-0.5">
+                Wishing adults and families across Stratford-upon-Avon and Warwickshire warmth, comfort and companionship.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Festive Desktop Santa Claus Vector + Seasonal Card */}
+      <motion.div
+        initial={{ opacity: 0, x: 80 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.9, delay: 0.85, type: "spring" }}
+        className="hidden lg:flex flex-col items-center absolute right-10 bottom-16 z-20"
+      >
+        <SantaClausVector className="w-44 h-52 -mb-6 relative z-10 drop-shadow-2xl" />
+        <div className="glass-dark rounded-3xl p-5 pt-7 w-72 border border-amber-300/35 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-500 via-amber-300 to-emerald-400" />
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-body font-semibold text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
+              <Snowflake className="w-3.5 h-3.5 text-amber-300" /> Merry Christmas
+            </span>
+          </div>
+          <p className="text-sm font-display font-bold text-primary-foreground leading-snug mb-1.5">
+            Warmth, Dignity &amp; Companionship at Home
+          </p>
+          <p className="text-xs font-body text-primary-foreground/75 leading-relaxed">
+            Wishing adults and families across Stratford-upon-Avon and Warwickshire a peaceful festive season.
+          </p>
         </div>
       </motion.div>
 
@@ -142,12 +191,12 @@ const HeroSection = () => {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-primary-foreground/30 flex items-start justify-center p-1"
+          className="w-6 h-10 rounded-full border-2 border-amber-300/40 flex items-start justify-center p-1"
         >
           <motion.div
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="w-1.5 h-3 rounded-full bg-accent/70"
+            className="w-1.5 h-3 rounded-full bg-amber-300/80"
           />
         </motion.div>
       </motion.button>

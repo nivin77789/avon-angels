@@ -7,6 +7,7 @@ import ServicesSection from "@/components/ServicesSection";
 import WhoWeSupportSection from "@/components/WhoWeSupportSection";
 import ScrollProgress from "@/components/ScrollProgress";
 import SEOHead from "@/components/SEOHead";
+import ChristmasSnowfall from "@/components/ChristmasSnowfall";
 
 // Lazy-load sections below the fold for optimal performance
 const WhyChooseSection = lazy(() => import("@/components/WhyChooseSection"));
@@ -24,10 +25,11 @@ const Index = () => (
   <>
     <SEOHead
       title="Avon Angels Home Care | Compassionate Home Care Services"
-      description="Discover Avon Angels Home Care, providing compassionate and personalised home care services for adults living with dementia and mental health needs. Explore our proposed services and contact our team."
+      description="Discover Avon Angels Home Care, providing compassionate and personalised home care services for adults living with dementia and mental health needs. Explore our support services and contact our team."
       path="/"
       breadcrumbs={[{ name: "Home", path: "/" }]}
     />
+    <ChristmasSnowfall />
     <ScrollProgress />
     <Header />
     <main>
@@ -41,7 +43,7 @@ const Index = () => (
         <WhyChooseSection />
         <ValuesSection />
         <HomeInsightsSection />
-        <CTASection />
+        <CTASection festive />
       </Suspense>
     </main>
 

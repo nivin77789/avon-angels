@@ -1,10 +1,36 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Heart, ChevronDown, ArrowRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ArrowRight, MessageCircle, ShieldCheck, Snowflake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AccessibilityWidget from "./AccessibilityWidget";
 import avonLogo from "@/assets/avon_angels.webp";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { SantaClausVector } from "./SantaClausVector";
+
+const fairyLights = [
+  { color: "#EF4444", delay: "0s" },
+  { color: "#FBBF24", delay: "0.4s" },
+  { color: "#10B981", delay: "0.8s" },
+  { color: "#EF4444", delay: "1.2s" },
+  { color: "#FBBF24", delay: "0.3s" },
+  { color: "#10B981", delay: "0.9s" },
+  { color: "#EF4444", delay: "1.5s" },
+  { color: "#FBBF24", delay: "0.6s" },
+  { color: "#10B981", delay: "1.1s" },
+  { color: "#EF4444", delay: "0.2s" },
+  { color: "#FBBF24", delay: "1.4s" },
+  { color: "#10B981", delay: "0.7s" },
+];
+
+const HollyAccent = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="flex-shrink-0">
+    <path d="M12 12C9 8 4 8 3 12c3 1 5 3 9 0z" fill="#059669" />
+    <path d="M12 12c3-4 8-4 9 0-3 1-5 3-9 0z" fill="#10B981" />
+    <circle cx="10.5" cy="13.5" r="2" fill="#DC2626" />
+    <circle cx="13.5" cy="13.5" r="2" fill="#EF4444" />
+    <circle cx="12" cy="11.5" r="1.8" fill="#B91C1C" />
+  </svg>
+);
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -78,21 +104,42 @@ const Header = () => {
           scrolled ? "py-2" : "py-3"
         }`}
       >
-        {/* Navbar container with glass effect */}
+        {/* Navbar container with festive Christmas glass effect */}
         <div className={`container transition-all duration-500 ${scrolled ? "max-w-6xl" : ""}`}>
           <div
-            className={`flex items-center justify-between transition-all duration-500 rounded-2xl px-5 ${
+            className={`relative flex items-center justify-between transition-all duration-500 rounded-2xl px-5 ${
               scrolled
-                ? "bg-card/85 backdrop-blur-2xl shadow-lg border border-border/50 h-14"
-                : "xl:bg-foreground/15 xl:backdrop-blur-xl xl:border xl:border-primary-foreground/10 h-14 xl:h-16"
+                ? "bg-card/90 backdrop-blur-2xl shadow-lg border border-amber-400/35 h-14"
+                : "xl:bg-gradient-to-r xl:from-emerald-950/60 xl:via-foreground/30 xl:to-red-950/50 xl:backdrop-blur-xl xl:border xl:border-amber-300/30 h-14 xl:h-16"
             }`}
           >
-            {/* Logo */}
+            {/* Festive Fairy Lights Trim along top edge */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[3px] left-6 right-6 flex items-center justify-between overflow-hidden"
+            >
+              <div className="absolute top-[2px] left-0 right-0 h-[1px] bg-amber-300/35" />
+              {fairyLights.map((light, idx) => (
+                <span
+                  key={idx}
+                  className="christmas-twinkle relative w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: light.color,
+                    boxShadow: `0 0 7px 1px ${light.color}`,
+                    animationDelay: light.delay,
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* Logo with holly & full Santa Claus vector */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 group"
+              className="flex items-center gap-1.5 group"
             >
               <img src={avonLogo} alt="Avon Angels Home Care Logo" width={48} height={40} className="h-10 w-auto" />
+              <HollyAccent />
+              <SantaClausVector className="w-9 h-10 flex-shrink-0 drop-shadow-sm" />
             </Link>
 
             {/* Desktop Nav */}
@@ -178,8 +225,9 @@ const Header = () => {
                 <Button
                   size="sm"
                   onClick={() => handleNavClick("/contact")}
-                  className="bg-accent text-accent-foreground hover:bg-accent/90 font-body text-xs px-4 py-2 rounded-full shadow-sm font-semibold flex items-center gap-1.5"
+                  className="bg-gradient-to-r from-red-600 to-rose-600 text-white hover:from-red-500 hover:to-rose-500 border border-amber-300/40 font-body text-xs px-4 py-2 rounded-full shadow-md font-semibold flex items-center gap-1.5 transition-all"
                 >
+                  <Snowflake className="w-3.5 h-3.5 text-amber-200" />
                   Get in Touch <ArrowRight className="w-3 h-3" />
                 </Button>
               </div>
@@ -317,12 +365,13 @@ const Header = () => {
 
                 <Button
                   onClick={() => handleNavClick("/contact")}
-                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-body text-xs h-10 rounded-xl shadow-md font-semibold"
+                  className="w-full bg-gradient-to-r from-red-600 to-rose-600 text-white hover:from-red-500 hover:to-rose-500 border border-amber-300/40 font-body text-xs h-10 rounded-xl shadow-md font-semibold"
                 >
+                  <Snowflake className="w-3.5 h-3.5 mr-1.5 text-amber-200" />
                   Contact Us <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
                 <p className="text-[10px] text-center text-muted-foreground font-body">
-                  Serving Stratford-upon-Avon & Warwickshire
+                  Season's Greetings · Serving Stratford-upon-Avon & Warwickshire
                 </p>
               </div>
             </motion.div>

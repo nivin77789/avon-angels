@@ -2,7 +2,8 @@ export const SITE_URL = "https://www.avonangelshomecare.com";
 export const SITE_NAME = "Avon Angels Home Care";
 export const SITE_PHONE = "+44 7500 111987";
 export const SITE_PHONE_SCHEMA = "+447500111987";
-export const SITE_EMAIL = "hello@avonangels.co.uk";
+export const SITE_EMAIL = "info@avonangelshomecare.com";
+export const SITE_ADDRESS = "Arden Court, Arden Street, Stratford-Upon-Avon, England, CV37 6NT";
 export const SITE_LOGO_URL = `${SITE_URL}/favicon.png`;
 export const WHATSAPP_NUMBER = "447500111987";
 
@@ -43,8 +44,10 @@ export function buildOrganizationSchema() {
     email: SITE_EMAIL,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Stratford-upon-Avon",
-      addressRegion: "Warwickshire",
+      streetAddress: "Arden Court, Arden Street",
+      addressLocality: "Stratford-Upon-Avon",
+      addressRegion: "England",
+      postalCode: "CV37 6NT",
       addressCountry: "GB",
     },
     areaServed: SERVICE_AREAS.map((area) => ({

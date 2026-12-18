@@ -24,7 +24,7 @@ const botResponses: Record<string, string> = {
   "which age groups do you support?":
     "We support adults aged 18–65 and adults aged 65 and above.",
   "how can i contact you?":
-    "You can call or message us on WhatsApp at +44 7500 111987, email hello@avonangels.co.uk, or complete the Contact Us form on our website.",
+    "You can call or message us on WhatsApp at +44 7500 111987, email info@avonangelshomecare.com, visit Arden Court, Arden Street, Stratford-Upon-Avon, England, CV37 6NT, or complete the Contact Us form on our website.",
 };
 
 const getReply = (msg: string): string => {
@@ -44,7 +44,7 @@ const getReply = (msg: string): string => {
     return "Hello! 👋 Welcome to Avon Angels Home Care. How can I help you today?";
   if (lower.includes("thank"))
     return "You're welcome! Please let us know if you have any further questions.";
-  return "Thank you for your message! You can call us on +44 7500 111987, email hello@avonangels.co.uk, or complete our Contact Us form to discuss our home support services.";
+  return "Thank you for your message! You can call us on +44 7500 111987, email info@avonangelshomecare.com, or complete our Contact Us form to discuss our home support services.";
 };
 
 const Chatbot = () => {

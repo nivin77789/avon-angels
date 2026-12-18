@@ -14,7 +14,7 @@ const contactCards = [
     icon: Phone,
     title: "Telephone",
     detail: "+44 7500 111987",
-    subtext: "Call us to discuss our proposed domiciliary care services.",
+    subtext: "Call us to discuss our home support services.",
     href: "tel:+447500111987",
     action: "Call Now",
     color: "bg-primary/10 text-primary",
@@ -31,17 +31,17 @@ const contactCards = [
   {
     icon: Mail,
     title: "Email",
-    detail: "hello@avonangels.co.uk",
-    subtext: "Send enquiries regarding proposed services or support needs.",
-    href: "mailto:hello@avonangels.co.uk",
+    detail: "info@avonangelshomecare.com",
+    subtext: "Send enquiries regarding our services or support needs.",
+    href: "mailto:info@avonangelshomecare.com",
     action: "Send Email",
     color: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
     icon: MapPin,
     title: "Address",
-    detail: "Stratford-upon-Avon",
-    subtext: "Warwickshire, United Kingdom",
+    detail: "Arden Court, Arden Street",
+    subtext: "Stratford-Upon-Avon, England, CV37 6NT",
     href: undefined,
     action: undefined,
     color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
@@ -61,7 +61,7 @@ const ContactPage = () => {
     <>
       <SEOHead
         title="Contact Us & Make an Enquiry | Avon Angels Home Care"
-        description="Get in touch with Avon Angels Home Care by telephone (+44 7500 111987), WhatsApp, email (hello@avonangels.co.uk) or our online enquiry form."
+        description="Get in touch with Avon Angels Home Care by telephone (+44 7500 111987), WhatsApp, email (info@avonangelshomecare.com) or visit Arden Court, Arden Street, Stratford-Upon-Avon, CV37 6NT."
         path="/contact"
         breadcrumbs={[
           { name: "Home", path: "/" },

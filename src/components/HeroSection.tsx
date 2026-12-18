@@ -5,7 +5,7 @@ import { ArrowRight, Phone, Sparkles, Snowflake } from "lucide-react";
 import heroImg from "@/assets/hero-homecare.webp";
 import heroMobileImg from "@/assets/hero-mobile.webp";
 import { Link } from "react-router-dom";
-import { SantaClausVector, SantaBadgeVector } from "./SantaClausVector";
+import { SantaClausVector, SantaBadgeVector, NewYearSparkleVector } from "./SantaClausVector";
 
 const HeroSection = () => {
   const ref = useRef(null);
@@ -58,7 +58,7 @@ const HeroSection = () => {
       {/* Content */}
       <motion.div className="relative z-20 container pt-28 pb-16 sm:py-32 lg:py-24" style={{ y: textY, opacity }}>
         <div className="max-w-3xl">
-          {/* Festive Christmas Eyebrow pill */}
+          {/* Festive Christmas & New Year Eyebrow pill */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -66,7 +66,8 @@ const HeroSection = () => {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-600/25 via-emerald-500/20 to-amber-500/25 border border-amber-300/40 text-amber-200 text-xs font-semibold backdrop-blur-md mb-5 shadow-md"
           >
             <Snowflake className="w-3.5 h-3.5 text-amber-300" />
-            <span>Season’s Greetings • Avon Angels Home Care</span>
+            <span>Merry Christmas &amp; Happy New Year 2027 • Avon Angels Home Care</span>
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           </motion.div>
 
           {/* Main Heading */}
@@ -134,7 +135,7 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Mobile/Tablet Santa Claus Greeting Banner */}
+          {/* Mobile/Tablet Santa Claus & New Year 2027 Greeting Banner */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -142,38 +143,50 @@ const HeroSection = () => {
             className="lg:hidden mt-7 p-4 rounded-2xl glass-dark border border-amber-300/35 flex items-center gap-3.5 shadow-xl backdrop-blur-md"
           >
             <SantaBadgeVector className="w-12 h-12 flex-shrink-0 drop-shadow-md" />
-            <div>
+            <div className="flex-1">
               <div className="text-xs font-display font-bold text-amber-200 flex items-center gap-1.5">
-                <Snowflake className="w-3.5 h-3.5 text-amber-300" /> Merry Christmas from Avon Angels
+                <Snowflake className="w-3.5 h-3.5 text-amber-300" />
+                <span>Merry Christmas &amp; Happy New Year 2027</span>
+                <NewYearSparkleVector className="w-4 h-4" />
               </div>
               <p className="text-xs font-body text-primary-foreground/80 leading-relaxed mt-0.5">
-                Wishing adults and families across Stratford-upon-Avon and Warwickshire warmth, comfort and companionship.
+                Wishing adults and families across Stratford-upon-Avon and Warwickshire warmth, comfort and a joyful New Year ahead.
               </p>
             </div>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Festive Desktop Santa Claus Vector + Seasonal Card */}
+      {/* Festive Desktop Santa Claus Vector + Christmas & New Year 2027 Card */}
       <motion.div
         initial={{ opacity: 0, x: 80 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.9, delay: 0.85, type: "spring" }}
         className="hidden lg:flex flex-col items-center absolute right-10 bottom-16 z-20"
       >
-        <SantaClausVector className="w-44 h-52 -mb-6 relative z-10 drop-shadow-2xl" />
-        <div className="glass-dark rounded-3xl p-5 pt-7 w-72 border border-amber-300/35 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+        <div className="relative flex items-end justify-center">
+          <SantaClausVector className="w-44 h-52 -mb-6 relative z-10 drop-shadow-2xl" />
+          <motion.div
+            animate={{ rotate: [0, 12, -12, 0], scale: [1, 1.08, 1] }}
+            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-2 -right-3 z-20 flex flex-col items-center bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-display font-extrabold text-xs px-2.5 py-1.5 rounded-2xl shadow-xl border border-amber-200"
+          >
+            <NewYearSparkleVector className="w-6 h-6" />
+            <span>2027</span>
+          </motion.div>
+        </div>
+        <div className="glass-dark rounded-3xl p-5 pt-7 w-76 max-w-[19rem] border border-amber-300/35 shadow-2xl backdrop-blur-xl relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-500 via-amber-300 to-emerald-400" />
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-body font-semibold text-amber-200 uppercase tracking-wider flex items-center gap-1.5">
-              <Snowflake className="w-3.5 h-3.5 text-amber-300" /> Merry Christmas
+              <Snowflake className="w-3.5 h-3.5 text-amber-300" /> Christmas &amp; New Year 2027
             </span>
           </div>
           <p className="text-sm font-display font-bold text-primary-foreground leading-snug mb-1.5">
-            Warmth, Dignity &amp; Companionship at Home
+            Warmth, Dignity &amp; Companionship Into the New Year
           </p>
           <p className="text-xs font-body text-primary-foreground/75 leading-relaxed">
-            Wishing adults and families across Stratford-upon-Avon and Warwickshire a peaceful festive season.
+            Wishing adults and families across Stratford-upon-Avon and Warwickshire a peaceful Christmas and joyful 2027.
           </p>
         </div>
       </motion.div>

@@ -1,6 +1,26 @@
 import { useId } from "react";
 import { motion } from "framer-motion";
 
+export const NewYearSparkleVector = ({ className = "w-7 h-7" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    {/* Golden firework starburst */}
+    <path
+      d="M32 6L35.5 22.5L52 16L39.5 28.5L56 32L39.5 35.5L52 48L35.5 41.5L32 58L28.5 41.5L12 48L24.5 35.5L8 32L24.5 28.5L12 16L28.5 22.5L32 6Z"
+      fill="#FBBF24"
+    />
+    <circle cx="32" cy="32" r="7" fill="#FEF3C7" />
+    <circle cx="14" cy="12" r="2.5" fill="#FDE68A" />
+    <circle cx="52" cy="14" r="2" fill="#F87171" />
+    <circle cx="50" cy="52" r="2.5" fill="#34D399" />
+  </svg>
+);
+
 export const SantaBadgeVector = ({ className = "w-7 h-7" }: { className?: string }) => (
   <svg
     viewBox="0 0 64 64"

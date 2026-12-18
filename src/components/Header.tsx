@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import AccessibilityWidget from "./AccessibilityWidget";
 import avonLogo from "@/assets/avon_angels.webp";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { SantaClausVector } from "./SantaClausVector";
+import { SantaClausVector, NewYearSparkleVector } from "./SantaClausVector";
 
 const fairyLights = [
   { color: "#EF4444", delay: "0s" },
@@ -132,7 +132,7 @@ const Header = () => {
               ))}
             </div>
 
-            {/* Logo with holly & full Santa Claus vector */}
+            {/* Logo with holly, Santa Claus & New Year 2027 accent */}
             <Link
               to="/"
               className="flex items-center gap-1.5 group"
@@ -140,6 +140,10 @@ const Header = () => {
               <img src={avonLogo} alt="Avon Angels Home Care Logo" width={48} height={40} className="h-10 w-auto" />
               <HollyAccent />
               <SantaClausVector className="w-9 h-10 flex-shrink-0 drop-shadow-sm" />
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-display font-bold text-amber-400 tracking-wide">
+                <NewYearSparkleVector className="w-3.5 h-3.5" />
+                2027
+              </span>
             </Link>
 
             {/* Desktop Nav */}
@@ -371,7 +375,7 @@ const Header = () => {
                   Contact Us <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
                 <p className="text-[10px] text-center text-muted-foreground font-body">
-                  Season's Greetings · Serving Stratford-upon-Avon & Warwickshire
+                  Merry Christmas &amp; Happy New Year 2027 · Stratford-upon-Avon &amp; Warwickshire
                 </p>
               </div>
             </motion.div>

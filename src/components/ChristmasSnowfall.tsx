@@ -16,17 +16,29 @@ const SnowflakeSvg = ({ size }: { size: number }) => (
   </svg>
 );
 
+const NewYearStarSvg = ({ size }: { size: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+);
+
 const ChristmasSnowfall = () => {
   const flakes = useMemo(
     () =>
-      Array.from({ length: 22 }, (_, i) => ({
+      Array.from({ length: 24 }, (_, i) => ({
         id: i,
-        left: `${(i * 4.7 + (i % 3) * 2.1) % 98}%`,
+        left: `${(i * 4.3 + (i % 3) * 2.2) % 98}%`,
         size: 10 + (i % 4) * 3,
-        duration: `${10 + (i % 6) * 2.5}s`,
-        delay: `-${(i * 1.7) % 12}s`,
-        opacity: 0.22 + (i % 4) * 0.1,
-        isGold: i % 5 === 0,
+        duration: `${10 + (i % 6) * 2.4}s`,
+        delay: `-${(i * 1.6) % 12}s`,
+        opacity: 0.24 + (i % 4) * 0.1,
+        isNewYearStar: i % 4 === 0,
       })),
     []
   );
@@ -40,7 +52,7 @@ const ChristmasSnowfall = () => {
         <span
           key={flake.id}
           className={`christmas-snowflake absolute -top-6 ${
-            flake.isGold ? "text-amber-300/70" : "text-white/80"
+            flake.isNewYearStar ? "text-amber-300/80" : "text-white/80"
           }`}
           style={{
             left: flake.left,
@@ -49,7 +61,11 @@ const ChristmasSnowfall = () => {
             animationDelay: flake.delay,
           }}
         >
-          <SnowflakeSvg size={flake.size} />
+          {flake.isNewYearStar ? (
+            <NewYearStarSvg size={flake.size} />
+          ) : (
+            <SnowflakeSvg size={flake.size} />
+          )}
         </span>
       ))}
     </div>

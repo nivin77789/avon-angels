@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { ArrowRight, Sparkles, Snowflake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { SantaBadgeVector } from "./SantaClausVector";
+import { SantaBadgeVector, NewYearSparkleVector } from "./SantaClausVector";
 
 interface CTASectionProps {
   festive?: boolean;
@@ -62,11 +62,15 @@ const CTASection = ({ festive = false }: CTASectionProps) => {
               <>
                 <SantaBadgeVector className="w-5 h-5" />
                 <Snowflake className="w-3.5 h-3.5 text-amber-300" />
+                <span>Merry Christmas &amp; Happy New Year 2027 • Avon Angels Home Care</span>
+                <NewYearSparkleVector className="w-4 h-4" />
               </>
             ) : (
-              <Sparkles className="w-3.5 h-3.5" />
+              <>
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Avon Angels Home Care</span>
+              </>
             )}
-            {festive ? "Warm Wishes This Festive Season • Avon Angels Home Care" : "Avon Angels Home Care"}
           </motion.span>
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-display font-bold text-primary-foreground mb-5 leading-tight">

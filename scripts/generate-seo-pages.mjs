@@ -27,8 +27,8 @@ const ORG_SCHEMA = {
   logo: {
     "@type": "ImageObject",
     url: LOGO_URL,
-    width: 726,
-    height: 761,
+    width: 576,
+    height: 576,
   },
   image: LOGO_URL,
   description: CORE_DESCRIPTION,

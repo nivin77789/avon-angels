@@ -22,16 +22,6 @@ const fairyLights = [
   { color: "#10B981", delay: "0.7s" },
 ];
 
-const HollyAccent = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="flex-shrink-0">
-    <path d="M12 12C9 8 4 8 3 12c3 1 5 3 9 0z" fill="#059669" />
-    <path d="M12 12c3-4 8-4 9 0-3 1-5 3-9 0z" fill="#10B981" />
-    <circle cx="10.5" cy="13.5" r="2" fill="#DC2626" />
-    <circle cx="13.5" cy="13.5" r="2" fill="#EF4444" />
-    <circle cx="12" cy="11.5" r="1.8" fill="#B91C1C" />
-  </svg>
-);
-
 const navItems = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
@@ -132,13 +122,12 @@ const Header = () => {
               ))}
             </div>
 
-            {/* Logo with holly, Santa Claus & New Year 2027 accent */}
+            {/* Logo with Santa Claus & New Year 2027 accent */}
             <Link
               to="/"
               className="flex items-center gap-1.5 group"
             >
               <img src={avonLogo} alt="Avon Angels Home Care Logo" width={48} height={40} className="h-10 w-auto" />
-              <HollyAccent />
               <SantaClausVector className="w-9 h-10 flex-shrink-0 drop-shadow-sm" />
               <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-display font-bold text-amber-400 tracking-wide">
                 <NewYearSparkleVector className="w-3.5 h-3.5" />

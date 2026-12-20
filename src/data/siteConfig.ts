@@ -35,8 +35,8 @@ export function buildOrganizationSchema() {
     logo: {
       "@type": "ImageObject",
       url: SITE_LOGO_URL,
-      width: 726,
-      height: 761,
+      width: 576,
+      height: 576,
     },
     image: SITE_LOGO_URL,
     description: CORE_ENTITY_DESCRIPTION,
